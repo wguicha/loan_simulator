@@ -1,0 +1,222 @@
+/* El encabezado comparte el cobalto de la banda del simulador, para que se lean como una sola pieza. */
+.header {
+    background: var(--cobalt);
+    color: #fff;
+    position: relative;
+    z-index: 1;
+}
+
+.headerInner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+}
+
+.brand {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: -0.01em;
+    color: #fff;
+    text-decoration: none;
+}
+
+.brand span {
+    color: var(--sun);
+}
+
+.slogan {
+    flex: 1;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.markets {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(15, 29, 58, 0.25);
+}
+
+.market {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.market img {
+    border-radius: 2px;
+}
+
+.market:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.marketActive,
+.marketActive:hover {
+    background: #fff;
+    color: var(--ink);
+}
+
+.main {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px 56px;
+}
+
+.h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.6vw, 3.4rem);
+    font-weight: 800;
+    font-variation-settings: 'opsz' 96;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    color: #fff;
+    max-width: 16ch;
+    padding-top: 28px;
+    margin-bottom: 14px;
+}
+
+.intro {
+    max-width: 62ch;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 1.05rem;
+    line-height: 1.55;
+    margin-bottom: 32px;
+}
+
+.faq {
+    margin-top: 56px;
+    max-width: 68ch;
+}
+
+.faq h2 {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+}
+
+.faq details {
+    border-bottom: 1px solid var(--line);
+    padding: 16px 0;
+}
+
+.faq summary {
+    font-weight: 700;
+    font-size: 1.05rem;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.faq summary h3 {
+    font: inherit;
+}
+
+.faq summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq summary::after {
+    content: '+';
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    line-height: 1;
+    color: var(--cobalt);
+}
+
+.faq details[open] summary::after {
+    content: '–';
+}
+
+.faq p {
+    color: #334061;
+    line-height: 1.6;
+    margin-top: 10px;
+}
+
+.footer {
+    background: var(--ink);
+    color: rgba(255, 255, 255, 0.75);
+    padding: 28px 24px;
+    text-align: center;
+    font-size: 0.875rem;
+    display: grid;
+    gap: 8px;
+}
+
+.footer a {
+    color: var(--sun);
+}
+
+.disclaimer {
+    max-width: 70ch;
+    margin: 0 auto;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.chooserBand {
+    background: var(--cobalt);
+    box-shadow: 0 0 0 100vmax var(--cobalt);
+    clip-path: inset(0 -100vmax);
+    padding-bottom: 48px;
+}
+
+.chooser {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+}
+
+.chooserCard {
+    display: grid;
+    gap: 10px;
+    padding: 20px;
+    border-radius: 16px;
+    background: #fff;
+    text-decoration: none;
+    color: var(--ink);
+    transition: transform 0.15s ease;
+}
+
+.chooserCard:hover {
+    transform: translateY(-2px);
+}
+
+.chooserCard strong {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+}
+
+.chooserCard span {
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+@media (max-width: 640px) {
+    .slogan {
+        display: none;
+    }
+
+    .headerInner {
+        justify-content: space-between;
+    }
+}
