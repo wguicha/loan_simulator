@@ -80,7 +80,7 @@ export const MARKETS: Record<MarketId, MarketConfig> = {
         locale: 'en-US',
         currency: 'USD',
         currencyDecimals: 2,
-        flag: '/flags/us.png',
+        flag: '/flags/us.svg',
         name: 'United States',
         thousandSeparator: ',',
         decimalSeparator: '.',
