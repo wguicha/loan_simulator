@@ -121,6 +121,10 @@
     color: var(--muted);
 }
 
+.table th:first-child {
+    text-align: left;
+}
+
 .table tbody th,
 .table tfoot th {
     text-align: left;
@@ -134,15 +138,21 @@
     font-weight: 700;
 }
 
+.table tbody th {
+    position: relative;
+    padding-left: 24px;
+}
+
 .below th::before {
     content: '';
-    display: inline-block;
+    position: absolute;
+    left: 8px;
+    top: 50%;
     width: 8px;
     height: 8px;
+    margin-top: -4px;
     border-radius: 50%;
     background: var(--cobalt);
-    margin-right: 8px;
-    vertical-align: middle;
 }
 
 .rate {
@@ -215,4 +225,27 @@
     height: 1px;
     overflow: hidden;
     clip: rect(0 0 0 0);
+}
+
+@media (max-width: 640px) {
+    /* En móvil la tabla deja entidad, tasa y simular; el resto se ve en pantallas anchas. */
+    .table th:nth-child(3),
+    .table td:nth-child(3),
+    .table th:nth-child(4),
+    .table td:nth-child(4),
+    .table th:nth-child(5),
+    .table td:nth-child(5) {
+        display: none;
+    }
+
+    .table tbody th,
+    .table tfoot th {
+        white-space: normal;
+    }
+
+    .table th,
+    .table td {
+        padding: 8px 6px;
+        font-size: 0.875rem;
+    }
 }

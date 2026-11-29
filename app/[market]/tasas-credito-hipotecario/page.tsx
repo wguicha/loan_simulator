@@ -97,7 +97,7 @@ export default function RatesPage({ params }: { params: { market: string } }) {
                             <div className={styles.stats}>
                                 {(['noVis', 'vis'] as const).map((k) => (
                                     <div key={k} className={styles.stat}>
-                                        <span className={styles.statLabel}>{k === 'noVis' ? 'No VIS' : 'VIS'} · promedio</span>
+                                        <span className={styles.statLabel}>Promedio {k === 'noVis' ? 'No VIS' : 'VIS'}</span>
                                         <span className={styles.statValue}>{pct(current[k]?.weightedRate ?? 0)}</span>
                                         {change(k) !== undefined && (
                                             <span className={styles.statChange}>
