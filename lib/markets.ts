@@ -5,7 +5,7 @@ import esES from './i18n/es-ES';
 import ptPT from './i18n/pt-PT';
 import enUS from './i18n/en-US';
 
-export const SITE_URL = 'https://loanprojections.com';
+export const SITE_URL = 'https://www.loanprojections.com';
 
 export type MarketId = 'co' | 'pt' | 'es' | 'us';
 
