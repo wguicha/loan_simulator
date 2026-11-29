@@ -1,0 +1,235 @@
+.simulator {
+    display: grid;
+    grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.full {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+
+.output {
+    display: grid;
+    gap: 20px;
+    min-width: 0;
+}
+
+.card {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.form {
+    display: grid;
+    gap: 14px;
+}
+
+.field {
+    display: grid;
+    gap: 6px;
+}
+
+.label,
+.inlineLabel {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #374151;
+}
+
+.inlineLabel {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.inputRow {
+    display: flex;
+    gap: 8px;
+}
+
+.input,
+.select {
+    font: inherit;
+    font-size: 1rem;
+    padding: 9px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #fff;
+    color: #111827;
+    min-width: 0;
+}
+
+.input {
+    flex: 1;
+    width: 100%;
+}
+
+.input:focus,
+.select:focus {
+    outline: 2px solid #143b58;
+    outline-offset: 1px;
+}
+
+.pair {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 10px;
+}
+
+.h2 {
+    font-size: 1.15rem;
+    color: #143b58;
+    margin-bottom: 12px;
+}
+
+.h3 {
+    font-size: 1.05rem;
+    color: #143b58;
+    margin-top: 8px;
+}
+
+.hint {
+    font-size: 0.875rem;
+    color: #6b7280;
+}
+
+.headline {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1f7a4d;
+    margin-bottom: 14px;
+}
+
+.tip {
+    margin-top: 14px;
+    padding: 10px 12px;
+    background: #f1f5f9;
+    border-left: 3px solid #143b58;
+    font-size: 0.875rem;
+    color: #334155;
+}
+
+.tableWrap {
+    overflow-x: auto;
+}
+
+.compare,
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+.compare th,
+.compare td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #eef0f3;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.compare thead th {
+    font-size: 0.85rem;
+    color: #374151;
+}
+
+.compare tbody th {
+    text-align: left;
+    font-weight: 400;
+    color: #4b5563;
+}
+
+.savingsRow td {
+    font-weight: 700;
+    color: #1f7a4d;
+}
+
+.swatch {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+.scheduleHeader {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.scheduleHeader .h2 {
+    margin-bottom: 0;
+}
+
+.scheduleControls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.table th,
+.table td {
+    padding: 7px 10px;
+    border-bottom: 1px solid #eef0f3;
+    text-align: right;
+    white-space: nowrap;
+    font-size: 0.9rem;
+}
+
+.table th {
+    background: #f8fafc;
+    color: #374151;
+    position: sticky;
+    top: 0;
+}
+
+.table th:first-child,
+.table td:first-child {
+    text-align: center;
+}
+
+.pager {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin-top: 12px;
+}
+
+.secondaryButton {
+    font: inherit;
+    font-size: 0.9rem;
+    padding: 8px 14px;
+    border: 1px solid #143b58;
+    border-radius: 6px;
+    background: #fff;
+    color: #143b58;
+    cursor: pointer;
+}
+
+.secondaryButton:hover:not(:disabled) {
+    background: #143b58;
+    color: #fff;
+}
+
+.secondaryButton:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+@media (max-width: 860px) {
+    .simulator {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

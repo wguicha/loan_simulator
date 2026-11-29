@@ -1,0 +1,61 @@
+export interface Dictionary {
+    meta: { title: string; description: string };
+    slogan: string;
+    h1: string;
+    intro: string;
+    marketLabel: string;
+    form: {
+        amount: string;
+        rate: string;
+        term: string;
+        years: string;
+        yearOne: string;
+        months: string;
+        monthOne: string;
+        extrasTitle: string;
+        extrasHint: string;
+        monthlyAmount: string;
+        percentOfPayment: string;
+        periodicAmount: string;
+        periodicEvery: string;
+        every6: string;
+        every12: string;
+        lumpAmount: string;
+        lumpMonth: string;
+    };
+    results: {
+        title: string;
+        empty: string;
+        noExtras: string;
+        reduceTerm: string;
+        reducePayment: string;
+        term: string;
+        initialPayment: string;
+        finalPayment: string;
+        totalInterest: string;
+        interestSaved: string;
+        timeSaved: string;
+        headline: string;
+        tip: string;
+        chartTitle: string;
+        balance: string;
+        month: string;
+    };
+    schedule: {
+        title: string;
+        scenario: string;
+        month: string;
+        payment: string;
+        interest: string;
+        principal: string;
+        extra: string;
+        balance: string;
+        previous: string;
+        next: string;
+        export: string;
+        total: string;
+    };
+    faqTitle: string;
+    faq: { q: string; a: string }[];
+    footer: { contact: string; phone: string; disclaimer: string };
+}
