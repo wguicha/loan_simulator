@@ -47,6 +47,10 @@ export interface LoanResult {
     initialPayment: number;
     /** Cuota del último mes completo (cambia con reducePayment). */
     finalPayment: number;
+    /** Cuota programada vigente después de 12 meses (mes 13), o la última si el crédito termina antes. */
+    paymentAfterYear: number;
+    /** Promedio de las cuotas programadas pagadas (sin abonos). */
+    averagePayment: number;
     months: number;
     totalInterest: number;
     totalExtra: number;
@@ -79,7 +83,7 @@ export function amortize(input: LoanInput): LoanResult {
     const strategy = input.strategy ?? 'reduceTerm';
     const rows: ScheduleRow[] = [];
     if (principal <= 0 || months <= 0) {
-        return { rows, initialPayment: 0, finalPayment: 0, months: 0, totalInterest: 0, totalExtra: 0, totalPaid: 0 };
+        return { rows, initialPayment: 0, finalPayment: 0, paymentAfterYear: 0, averagePayment: 0, months: 0, totalInterest: 0, totalExtra: 0, totalPaid: 0 };
     }
 
     const initialPayment = fixedPayment(principal, r, months);
@@ -116,6 +120,8 @@ export function amortize(input: LoanInput): LoanResult {
         rows,
         initialPayment,
         finalPayment: lastFull.payment,
+        paymentAfterYear: (rows[12] ?? last).payment,
+        averagePayment: rows.reduce((sum, r) => sum + r.payment, 0) / rows.length,
         months: rows.length,
         totalInterest,
         totalExtra,
@@ -136,4 +142,15 @@ export function compareStrategies(input: Omit<LoanInput, 'strategy'>): Compariso
     const reduceTerm = amortize({ ...input, strategy: 'reduceTerm' });
     const reducePayment = amortize({ ...input, strategy: 'reducePayment' });
     return { base, reduceTerm, reducePayment, hasExtras: reduceTerm.totalExtra > 0 };
+}
+
+/**
+ * Costo total de la comisión por amortización anticipada sobre los abonos realizados.
+ * @param totalExtra suma de abonos extraordinarios
+ * @param feePercent comisión en % sobre el capital amortizado (0,5 = 0,5 %)
+ * @param taxOnFeePercent impuesto sobre la comisión en % (p. ej. 4 = Imposto do Selo en Portugal)
+ */
+export function prepaymentFeeCost(totalExtra: number, feePercent: number, taxOnFeePercent = 0): number {
+    if (totalExtra <= 0 || feePercent <= 0) return 0;
+    return totalExtra * (feePercent / 100) * (1 + taxOnFeePercent / 100);
 }

@@ -239,6 +239,33 @@
     border-radius: 12px;
     font-size: 0.875rem;
     color: #4a3b0c;
+    display: grid;
+    gap: 8px;
+}
+
+.warning {
+    font-weight: 600;
+}
+
+.sources {
+    font-size: 0.8rem;
+}
+
+.sources a {
+    color: #4a3b0c;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.feeBlock {
+    display: grid;
+    gap: 6px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--line);
+}
+
+.feeBlock .hint {
+    margin-top: 0;
 }
 
 .tableWrap {

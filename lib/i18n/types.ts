@@ -22,6 +22,8 @@ export interface Dictionary {
         every12: string;
         lumpAmount: string;
         lumpMonth: string;
+        fee: string;
+        feeHint: string;
     };
     results: {
         title: string;
@@ -31,7 +33,12 @@ export interface Dictionary {
         reducePayment: string;
         term: string;
         initialPayment: string;
-        finalPayment: string;
+        paymentAfterYear: string;
+        averagePayment: string;
+        feeCost: string;
+        netSaving: string;
+        sourcesLabel: string;
+        changeWarning: string;
         totalInterest: string;
         interestSaved: string;
         timeSaved: string;
