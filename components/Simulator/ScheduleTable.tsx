@@ -123,7 +123,12 @@ const ScheduleTable: React.FC<Props> = ({ comparison, market, dict }) => {
                     <span>
                         {current + 1} / {pages}
                     </span>
-                    <button type="button" className={styles.secondaryButton} disabled={current >= pages - 1} onClick={() => setPage(current + 1)}>
+                    <button
+                        type="button"
+                        className={styles.secondaryButton}
+                        disabled={current >= pages - 1}
+                        onClick={() => setPage(current + 1)}
+                    >
                         {s.next}
                     </button>
                 </div>

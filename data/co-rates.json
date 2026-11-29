@@ -1,0 +1,10 @@
+{
+  "source": {
+    "name": "Superintendencia Financiera de Colombia — Tasas de interés activas por tipo de crédito (formato 414)",
+    "datasets": ["qzsc-9esp", "w9zh-vetq"],
+    "url": "https://www.datos.gov.co/d/qzsc-9esp"
+  },
+  "generatedAt": "",
+  "lastCutoff": "",
+  "months": []
+}

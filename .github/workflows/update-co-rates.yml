@@ -1,0 +1,46 @@
+name: Actualizar tasas de vivienda (Colombia)
+
+on:
+    schedule:
+        # Todos los lunes 14:00 UTC (9:00 Bogotá). La Superfinanciera publica cortes semanales.
+        - cron: '0 14 * * 1'
+    workflow_dispatch:
+    # También cuando cambia el código que genera los datos, en cualquier rama.
+    push:
+        paths:
+            - 'scripts/update-co-rates.ts'
+            - 'lib/co-rates/aggregate.ts'
+            - '.github/workflows/update-co-rates.yml'
+
+permissions:
+    contents: write
+
+concurrency:
+    group: update-co-rates-${{ github.ref }}
+    cancel-in-progress: false
+
+jobs:
+    update:
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+
+            - name: Descargar datos de datos.gov.co
+              run: node scripts/update-co-rates.ts
+
+            - name: Guardar cambios
+              run: |
+                  if git diff --quiet -- data/co-rates.json; then
+                    echo "Sin cambios."
+                    exit 0
+                  fi
+                  git config user.name "github-actions[bot]"
+                  git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+                  git add data/co-rates.json
+                  git commit -m "Actualizar tasas de vivienda de Colombia (corte $(node -p "require('./data/co-rates.json').lastCutoff"))"
+                  git push origin "HEAD:${GITHUB_REF_NAME}"
