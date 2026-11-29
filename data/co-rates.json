@@ -1,10 +1,2527 @@
 {
   "source": {
     "name": "Superintendencia Financiera de Colombia — Tasas de interés activas por tipo de crédito (formato 414)",
-    "datasets": ["qzsc-9esp", "w9zh-vetq"],
+    "datasets": [
+      "qzsc-9esp",
+      "w9zh-vetq"
+    ],
     "url": "https://www.datos.gov.co/d/qzsc-9esp"
   },
-  "generatedAt": "",
-  "lastCutoff": "",
-  "months": []
+  "generatedAt": "2026-11-29T13:37:45.677Z",
+  "lastCutoff": "2026-11-20",
+  "months": [
+    {
+      "month": "2025-10",
+      "noVis": {
+        "weightedRate": 12.41,
+        "amount": 1478527176242,
+        "loans": 7152,
+        "entities": [
+          {
+            "entity": "Banco Caja Social S.A.",
+            "rate": 11.62,
+            "amount": 148394555960,
+            "loans": 993
+          },
+          {
+            "entity": "Banco Davibank",
+            "rate": 11.66,
+            "amount": 91589844764,
+            "loans": 429
+          },
+          {
+            "entity": "Banco de Occidente",
+            "rate": 11.96,
+            "amount": 92597808158,
+            "loans": 350
+          },
+          {
+            "entity": "Fondo Nacional del Ahorro",
+            "rate": 11.99,
+            "amount": 27847741210,
+            "loans": 162
+          },
+          {
+            "entity": "Banco de Bogotá",
+            "rate": 12.06,
+            "amount": 220172227445,
+            "loans": 1194
+          },
+          {
+            "entity": "Banco Davivienda",
+            "rate": 12.1,
+            "amount": 275952035762,
+            "loans": 1305
+          },
+          {
+            "entity": "Itaú",
+            "rate": 12.1,
+            "amount": 29580645507,
+            "loans": 110
+          },
+          {
+            "entity": "Confiar",
+            "rate": 12.15,
+            "amount": 4162680047,
+            "loans": 24
+          },
+          {
+            "entity": "AV Villas",
+            "rate": 12.21,
+            "amount": 42776914547,
+            "loans": 188
+          },
+          {
+            "entity": "Banagrario",
+            "rate": 12.41,
+            "amount": 12137412630,
+            "loans": 91
+          },
+          {
+            "entity": "Bancolombia",
+            "rate": 13.18,
+            "amount": 423662546535,
+            "loans": 1700
+          },
+          {
+            "entity": "BBVA Colombia",
+            "rate": 13.23,
+            "amount": 102523995258,
+            "loans": 561
+          },
+          {
+            "entity": "Bancoomeva",
+            "rate": 13.31,
+            "amount": 3461867420,
+            "loans": 23
+          },
+          {
+            "entity": "Credifamilia",
+            "rate": 15.8,
+            "amount": 185253184,
+            "loans": 6
+          },
+          {
+            "entity": "Banco Unión",
+            "rate": 16.99,
+            "amount": 2586327815,
+            "loans": 11
+          }
+        ]
+      },
+      "vis": {
+        "weightedRate": 11.87,
+        "amount": 960116122761,
+        "loans": 9604,
+        "entities": [
+          {
+            "entity": "Banagrario",
+            "rate": 10.61,
+            "amount": 11560449088,
+            "loans": 167
+          },
+          {
+            "entity": "Fondo Nacional del Ahorro",
+            "rate": 10.94,
+            "amount": 59182692303,
+            "loans": 645
+          },
+          {
+            "entity": "Banco Davibank",
+            "rate": 10.96,
+            "amount": 12949150593,
+            "loans": 146
+          },
+          {
+            "entity": "BBVA Colombia",
+            "rate": 11.12,
+            "amount": 103560703188,
+            "loans": 1020
+          },
+          {
+            "entity": "La Hipotecaria",
+            "rate": 11.35,
+            "amount": 1378164540,
+            "loans": 15
+          },
+          {
+            "entity": "Banco Davivienda",
+            "rate": 11.65,
+            "amount": 271776838260,
+            "loans": 2515
+          },
+          {
+            "entity": "Banco Caja Social S.A.",
+            "rate": 11.79,
+            "amount": 114889401008,
+            "loans": 1656
+          },
+          {
+            "entity": "Confiar",
+            "rate": 11.83,
+            "amount": 6995130388,
+            "loans": 83
+          },
+          {
+            "entity": "Banco de Bogotá",
+            "rate": 11.93,
+            "amount": 150342225447,
+            "loans": 1357
+          },
+          {
+            "entity": "AV Villas",
+            "rate": 12.13,
+            "amount": 18531003867,
+            "loans": 189
+          },
+          {
+            "entity": "Bancoomeva",
+            "rate": 12.78,
+            "amount": 1353468000,
+            "loans": 12
+          },
+          {
+            "entity": "Cotrafa",
+            "rate": 12.8,
+            "amount": 1971938634,
+            "loans": 20
+          },
+          {
+            "entity": "Bancolombia",
+            "rate": 12.82,
+            "amount": 195680293130,
+            "loans": 1692
+          },
+          {
+            "entity": "Banco de Occidente",
+            "rate": 13.31,
+            "amount": 5590463421,
+            "loans": 47
+          },
+          {
+            "entity": "Credifamilia",
+            "rate": 15.71,
+            "amount": 1334575138,
+            "loans": 13
+          },
+          {
+            "entity": "Banco Unión",
+            "rate": 15.82,
+            "amount": 2899625756,
+            "loans": 26
+          }
+        ]
+      }
+    },
+    {
+      "month": "2025-11",
+      "noVis": {
+        "weightedRate": 12.54,
+        "amount": 1114376544113,
+        "loans": 5206,
+        "entities": [
+          {
+            "entity": "Banco Caja Social S.A.",
+            "rate": 11.7,
+            "amount": 90057041298,
+            "loans": 629
+          },
+          {
+            "entity": "Banco Davibank",
+            "rate": 11.75,
+            "amount": 61389495717,
+            "loans": 294
+          },
+          {
+            "entity": "Fondo Nacional del Ahorro",
+            "rate": 12.04,
+            "amount": 21680726210,
+            "loans": 110
+          },
+          {
+            "entity": "Confiar",
+            "rate": 12.15,
+            "amount": 2227461650,
+            "loans": 14
+          },
+          {
+            "entity": "Banco de Occidente",
+            "rate": 12.16,
+            "amount": 74548032825,
+            "loans": 241
+          },
+          {
+            "entity": "Banco Davivienda",
+            "rate": 12.23,
+            "amount": 207392764769,
+            "loans": 966
+          },
+          {
+            "entity": "Banco de Bogotá",
+            "rate": 12.33,
+            "amount": 192100212674,
+            "loans": 906
+          },
+          {
+            "entity": "Banagrario",
+            "rate": 12.33,
+            "amount": 9934362472,
+            "loans": 81
+          },
+          {
+            "entity": "Itaú",
+            "rate": 12.35,
+            "amount": 26735599480,
+            "loans": 90
+          },
+          {
+            "entity": "AV Villas",
+            "rate": 12.51,
+            "amount": 29148307394,
+            "loans": 140
+          },
+          {
+            "entity": "Bancoomeva",
+            "rate": 12.94,
+            "amount": 4518017774,
+            "loans": 24
+          },
+          {
+            "entity": "Bancolombia",
+            "rate": 13.19,
+            "amount": 329572080818,
+            "loans": 1350
+          },
+          {
+            "entity": "BBVA Colombia",
+            "rate": 13.35,
+            "amount": 61103396069,
+            "loans": 340
+          },
+          {
+            "entity": "Banco Unión",
+            "rate": 16.99,
+            "amount": 2792122181,
+            "loans": 12
+          }
+        ]
+      },
+      "vis": {
+        "weightedRate": 12.05,
+        "amount": 762486035338,
+        "loans": 7281,
+        "entities": [
+          {
+            "entity": "Banagrario",
+            "rate": 10.54,
+            "amount": 8788610435,
+            "loans": 121
+          },
+          {
+            "entity": "Banco Davibank",
+            "rate": 11.02,
+            "amount": 12049478656,
+            "loans": 122
+          },
+          {
+            "entity": "Fondo Nacional del Ahorro",
+            "rate": 11.03,
+            "amount": 40723560982,
+            "loans": 436
+          },
+          {
+            "entity": "BBVA Colombia",
+            "rate": 11.17,
+            "amount": 78689100399,
+            "loans": 744
+          },
+          {
+            "entity": "Banco Davivienda",
+            "rate": 11.82,
+            "amount": 203845388492,
+            "loans": 1860
+          },
+          {
+            "entity": "Banco Caja Social S.A.",
+            "rate": 11.84,
+            "amount": 81036460104,
+            "loans": 1078
+          },
+          {
+            "entity": "Confiar",
+            "rate": 12.02,
+            "amount": 2000843916,
+            "loans": 25
+          },
+          {
+            "entity": "La Hipotecaria",
+            "rate": 12.13,
+            "amount": 1525677070,
+            "loans": 15
+          },
+          {
+            "entity": "AV Villas",
+            "rate": 12.2,
+            "amount": 11079990238,
+            "loans": 104
+          },
+          {
+            "entity": "Banco de Bogotá",
+            "rate": 12.31,
+            "amount": 126773255188,
+            "loans": 1102
+          },
+          {
+            "entity": "Bancoomeva",
+            "rate": 12.47,
+            "amount": 1380910904,
+            "loans": 11
+          },
+          {
+            "entity": "Bancolombia",
+            "rate": 12.81,
+            "amount": 181731860538,
+            "loans": 1549
+          },
+          {
+            "entity": "Cotrafa",
+            "rate": 12.81,
+            "amount": 1530030239,
+            "loans": 20
+          },
+          {
+            "entity": "Banco de Occidente",
+            "rate": 13.18,
+            "amount": 6967445162,
+            "loans": 56
+          },
+          {
+            "entity": "Credifamilia",
+            "rate": 13.76,
+            "amount": 1446728009,
+            "loans": 14
+          },
+          {
+            "entity": "Banco Unión",
+            "rate": 15.97,
+            "amount": 2782695005,
+            "loans": 23
+          }
+        ]
+      }
+    },
+    {
+      "month": "2025-12",
+      "noVis": {
+        "weightedRate": 12.94,
+        "amount": 1129093926844,
+        "loans": 5166,
+        "entities": [
+          {
+            "entity": "Banco Davibank",
+            "rate": 11.67,
+            "amount": 58866206009,
+            "loans": 273
+          },
+          {
+            "entity": "Banco Caja Social S.A.",
+            "rate": 11.77,
+            "amount": 87597549401,
+            "loans": 606
+          },
+          {
+            "entity": "La Hipotecaria",
+            "rate": 11.8,
+            "amount": 1316410000,
+            "loans": 7
+          },
+          {
+            "entity": "Fondo Nacional del Ahorro",
+            "rate": 11.88,
+            "amount": 12196145205,
+            "loans": 69
+          },
+          {
+            "entity": "Banco de Occidente",
+            "rate": 12.43,
+            "amount": 60527600812,
+            "loans": 218
+          },
+          {
+            "entity": "Banagrario",
+            "rate": 12.45,
+            "amount": 8281070838,
+            "loans": 71
+          },
+          {
+            "entity": "Confiar",
+            "rate": 12.45,
+            "amount": 1753356039,
+            "loans": 10
+          },
+          {
+            "entity": "AV Villas",
+            "rate": 12.55,
+            "amount": 23067735730,
+            "loans": 111
+          },
+          {
+            "entity": "Bancolombia",
+            "rate": 13.13,
+            "amount": 396251247724,
+            "loans": 1524
+          },
+          {
+            "entity": "Banco Davivienda",
+            "rate": 13.19,
+            "amount": 242297449743,
+            "loans": 1071
+          },
+          {
+            "entity": "Banco de Bogotá",
+            "rate": 13.28,
+            "amount": 157341132814,
+            "loans": 806
+          },
+          {
+            "entity": "Itaú",
+            "rate": 13.28,
+            "amount": 16944833898,
+            "loans": 68
+          },
+          {
+            "entity": "BBVA Colombia",
+            "rate": 13.38,
+            "amount": 54407659535,
+            "loans": 294
+          },
+          {
+            "entity": "Bancoomeva",
+            "rate": 13.53,
+            "amount": 5183200057,
+            "loans": 25
+          },
+          {
+            "entity": "Banco Unión",
+            "rate": 16.99,
+            "amount": 2108353535,
+            "loans": 9
+          }
+        ]
+      },
+      "vis": {
+        "weightedRate": 12.42,
+        "amount": 811476563994,
+        "loans": 7691,
+        "entities": [
+          {
+            "entity": "Banagrario",
+            "rate": 10.83,
+            "amount": 8443582298,
+            "loans": 102
+          },
+          {
+            "entity": "Fondo Nacional del Ahorro",
+            "rate": 11.05,
+            "amount": 37987075376,
+            "loans": 408
+          },
+          {
+            "entity": "Banco Davibank",
+            "rate": 11.14,
+            "amount": 9061560197,
+            "loans": 95
+          },
+          {
+            "entity": "BBVA Colombia",
+            "rate": 11.17,
+            "amount": 72958644662,
+            "loans": 679
+          },
+          {
+            "entity": "Banco Caja Social S.A.",
+            "rate": 11.87,
+            "amount": 73306334200,
+            "loans": 1017
+          },
+          {
+            "entity": "Confiar",
+            "rate": 12.12,
+            "amount": 6885354308,
+            "loans": 85
+          },
+          {
+            "entity": "AV Villas",
+            "rate": 12.16,
+            "amount": 9356568003,
+            "loans": 91
+          },
+          {
+            "entity": "La Hipotecaria",
+            "rate": 12.35,
+            "amount": 1501768918,
+            "loans": 18
+          },
+          {
+            "entity": "Banco Davivienda",
+            "rate": 12.59,
+            "amount": 233659956964,
+            "loans": 2166
+          },
+          {
+            "entity": "Cotrafa",
+            "rate": 12.78,
+            "amount": 2042584262,
+            "loans": 26
+          },
+          {
+            "entity": "Bancolombia",
+            "rate": 12.83,
+            "amount": 224883564538,
+            "loans": 1854
+          },
+          {
+            "entity": "Bancoomeva",
+            "rate": 12.88,
+            "amount": 1094454537,
+            "loans": 10
+          },
+          {
+            "entity": "Banco de Bogotá",
+            "rate": 12.93,
+            "amount": 123981116646,
+            "loans": 1087
+          },
+          {
+            "entity": "Banco de Occidente",
+            "rate": 13.86,
+            "amount": 3814599412,
+            "loans": 31
+          },
+          {
+            "entity": "Credifamilia",
+            "rate": 14.86,
+            "amount": 617243105,
+            "loans": 8
+          },
+          {
+            "entity": "Banco Unión",
+            "rate": 16.15,
+            "amount": 1882156568,
+            "loans": 14
+          }
+        ]
+      }
+    },
+    {
+      "month": "2026-01",
+      "noVis": {
+        "weightedRate": 13,
+        "amount": 1136105058608,
+        "loans": 5033,
+        "entities": [
+          {
+            "entity": "Banco Caja Social S.A.",
+            "rate": 11.71,
+            "amount": 82201833182,
+            "loans": 532
+          },
+          {
+            "entity": "Fondo Nacional del Ahorro",
+            "rate": 11.95,
+            "amount": 18524093300,
+            "loans": 94
+          },
+          {
+            "entity": "Banco Davibank",
+            "rate": 12.07,
+            "amount": 77549705237,
+            "loans": 351
+          },
+          {
+            "entity": "AV Villas",
+            "rate": 12.42,
+            "amount": 23716655401,
+            "loans": 104
+          },
+          {
+            "entity": "Banagrario",
+            "rate": 12.5,
+            "amount": 11091347707,
+            "loans": 74
+          },
+          {
+            "entity": "Banco de Occidente",
+            "rate": 12.8,
+            "amount": 76029409502,
+            "loans": 261
+          },
+          {
+            "entity": "Confiar",
+            "rate": 12.98,
+            "amount": 2380011275,
+            "loans": 14
+          },
+          {
+            "entity": "Bancolombia",
+            "rate": 13.15,
+            "amount": 356414782306,
+            "loans": 1309
+          },
+          {
+            "entity": "Itaú",
+            "rate": 13.19,
+            "amount": 31136314457,
+            "loans": 136
+          },
+          {
+            "entity": "Banco Davivienda",
+            "rate": 13.26,
+            "amount": 205976864701,
+            "loans": 912
+          },
+          {
+            "entity": "Banco de Bogotá",
+            "rate": 13.33,
+            "amount": 178247572145,
+            "loans": 845
+          },
+          {
+            "entity": "Bancoomeva",
+            "rate": 13.34,
+            "amount": 3762300275,
+            "loans": 20
+          },
+          {
+            "entity": "BBVA Colombia",
+            "rate": 13.67,
+            "amount": 65167825473,
+            "loans": 355
+          },
+          {
+            "entity": "Credifamilia",
+            "rate": 16,
+            "amount": 253552818,
+            "loans": 9
+          },
+          {
+            "entity": "Banco Unión",
+            "rate": 16.99,
+            "amount": 3266388714,
+            "loans": 15
+          }
+        ]
+      },
+      "vis": {
+        "weightedRate": 12.43,
+        "amount": 892119842901,
+        "loans": 8455,
+        "entities": [
+          {
+            "entity": "Banagrario",
+            "rate": 10.73,
+            "amount": 11459925889,
+            "loans": 150
+          },
+          {
+            "entity": "Fondo Nacional del Ahorro",
+            "rate": 10.92,
+            "amount": 44012742075,
+            "loans": 483
+          },
+          {
+            "entity": "BBVA Colombia",
+            "rate": 11.38,
+            "amount": 78718408687,
+            "loans": 737
+          },
+          {
+            "entity": "Banco Caja Social S.A.",
+            "rate": 11.73,
+            "amount": 99768514078,
+            "loans": 1295
+          },
+          {
+            "entity": "Banco Davibank",
+            "rate": 11.83,
+            "amount": 15817318852,
+            "loans": 143
+          },
+          {
+            "entity": "AV Villas",
+            "rate": 12.08,
+            "amount": 16981573240,
+            "loans": 160
+          },
+          {
+            "entity": "La Hipotecaria",
+            "rate": 12.23,
+            "amount": 1214465697,
+            "loans": 14
+          },
+          {
+            "entity": "Confiar",
+            "rate": 12.26,
+            "amount": 6042002464,
+            "loans": 85
+          },
+          {
+            "entity": "Cotrafa",
+            "rate": 12.55,
+            "amount": 1271460330,
+            "loans": 19
+          },
+          {
+            "entity": "Bancoomeva",
+            "rate": 12.6,
+            "amount": 881940890,
+            "loans": 9
+          },
+          {
+            "entity": "Banco Davivienda",
+            "rate": 12.68,
+            "amount": 225974764099,
+            "loans": 2064
+          },
+          {
+            "entity": "Credifamilia",
+            "rate": 12.68,
+            "amount": 1282027806,
+            "loans": 14
+          },
+          {
+            "entity": "Bancolombia",
+            "rate": 12.84,
+            "amount": 214461160810,
+            "loans": 1762
+          },
+          {
+            "entity": "Banco de Bogotá",
+            "rate": 12.98,
+            "amount": 165067032523,
+            "loans": 1449
+          },
+          {
+            "entity": "Banco de Occidente",
+            "rate": 14.2,
+            "amount": 5166182625,
+            "loans": 41
+          },
+          {
+            "entity": "Banco Unión",
+            "rate": 15.97,
+            "amount": 4000322837,
+            "loans": 30
+          }
+        ]
+      }
+    },
+    {
+      "month": "2026-02",
+      "noVis": {
+        "weightedRate": 13.51,
+        "amount": 968961043633,
+        "loans": 4421,
+        "entities": [
+          {
+            "entity": "Fondo Nacional del Ahorro",
+            "rate": 11.72,
+            "amount": 20521900584,
+            "loans": 100
+          },
+          {
+            "entity": "Banco Caja Social S.A.",
+            "rate": 11.81,
+            "amount": 75129262457,
+            "loans": 436
+          },
+          {
+            "entity": "Banagrario",
+            "rate": 12.27,
+            "amount": 10753191179,
+            "loans": 72
+          },
+          {
+            "entity": "AV Villas",
+            "rate": 12.7,
+            "amount": 24415649858,
+            "loans": 115
+          },
+          {
+            "entity": "Confiar",
+            "rate": 12.9,
+            "amount": 2113416910,
+            "loans": 11
+          },
+          {
+            "entity": "Itaú",
+            "rate": 13.31,
+            "amount": 27529299847,
+            "loans": 113
+          },
+          {
+            "entity": "Bancoomeva",
+            "rate": 13.36,
+            "amount": 4064814680,
+            "loans": 23
+          },
+          {
+            "entity": "Banco Davivienda",
+            "rate": 13.42,
+            "amount": 211769878505,
+            "loans": 970
+          },
+          {
+            "entity": "Bancolombia",
+            "rate": 13.78,
+            "amount": 249487856034,
+            "loans": 895
+          },
+          {
+            "entity": "Banco de Occidente",
+            "rate": 13.87,
+            "amount": 62097355793,
+            "loans": 232
+          },
+          {
+            "entity": "Banco Davibank",
+            "rate": 13.88,
+            "amount": 57857999701,
+            "loans": 256
+          },
+          {
+            "entity": "BBVA Colombia",
+            "rate": 13.94,
+            "amount": 51807803192,
+            "loans": 272
+          },
+          {
+            "entity": "Banco de Bogotá",
+            "rate": 13.95,
+            "amount": 167851011291,
+            "loans": 906
+          },
+          {
+            "entity": "Credifamilia",
+            "rate": 15.8,
+            "amount": 202120253,
+            "loans": 6
+          },
+          {
+            "entity": "Banco Unión",
+            "rate": 16.99,
+            "amount": 3014689105,
+            "loans": 12
+          }
+        ]
+      },
+      "vis": {
+        "weightedRate": 12.88,
+        "amount": 781602290113,
+        "loans": 7333,
+        "entities": [
+          {
+            "entity": "Banagrario",
+            "rate": 10.68,
+            "amount": 9921523890,
+            "loans": 135
+          },
+          {
+            "entity": "Fondo Nacional del Ahorro",
+            "rate": 10.89,
+            "amount": 52509388911,
+            "loans": 548
+          },
+          {
+            "entity": "BBVA Colombia",
+            "rate": 11.73,
+            "amount": 62551008905,
+            "loans": 607
+          },
+          {
+            "entity": "Banco Caja Social S.A.",
+            "rate": 11.88,
+            "amount": 85209064730,
+            "loans": 1124
+          },
+          {
+            "entity": "Cotrafa",
+            "rate": 12.22,
+            "amount": 1317427055,
+            "loans": 14
+          },
+          {
+            "entity": "AV Villas",
+            "rate": 12.33,
+            "amount": 16951417984,
+            "loans": 167
+          },
+          {
+            "entity": "Bancoomeva",
+            "rate": 12.44,
+            "amount": 1265535821,
+            "loans": 12
+          },
+          {
+            "entity": "Confiar",
+            "rate": 12.66,
+            "amount": 5023824184,
+            "loans": 61
+          },
+          {
+            "entity": "Banco Davivienda",
+            "rate": 12.88,
+            "amount": 197079729469,
+            "loans": 1794
+          },
+          {
+            "entity": "La Hipotecaria",
+            "rate": 12.91,
+            "amount": 1383375762,
+            "loans": 15
+          },
+          {
+            "entity": "Bancolombia",
+            "rate": 13.43,
+            "amount": 154882886135,
+            "loans": 1266
+          },
+          {
+            "entity": "Banco Davibank",
+            "rate": 13.47,
+            "amount": 10064828493,
+            "loans": 99
+          },
+          {
+            "entity": "Banco de Bogotá",
+            "rate": 13.92,
+            "amount": 169900653263,
+            "loans": 1381
+          },
+          {
+            "entity": "Banco de Occidente",
+            "rate": 14.33,
+            "amount": 9186362933,
+            "loans": 69
+          },
+          {
+            "entity": "Credifamilia",
+            "rate": 15.8,
+            "amount": 641686202,
+            "loans": 10
+          },
+          {
+            "entity": "Banco Unión",
+            "rate": 15.83,
+            "amount": 3713576376,
+            "loans": 31
+          }
+        ]
+      }
+    },
+    {
+      "month": "2026-03",
+      "noVis": {
+        "weightedRate": 13.88,
+        "amount": 890990680955,
+        "loans": 4074,
+        "entities": [
+          {
+            "entity": "Fondo Nacional del Ahorro",
+            "rate": 11.93,
+            "amount": 22801153287,
+            "loans": 101
+          },
+          {
+            "entity": "Banco Caja Social S.A.",
+            "rate": 12,
+            "amount": 77386734157,
+            "loans": 446
+          },
+          {
+            "entity": "Banagrario",
+            "rate": 12.4,
+            "amount": 12051160888,
+            "loans": 84
+          },
+          {
+            "entity": "AV Villas",
+            "rate": 13.01,
+            "amount": 29815326540,
+            "loans": 104
+          },
+          {
+            "entity": "Bancoomeva",
+            "rate": 13.36,
+            "amount": 4415529290,
+            "loans": 22
+          },
+          {
+            "entity": "Confiar",
+            "rate": 13.39,
+            "amount": 1403371215,
+            "loans": 10
+          },
+          {
+            "entity": "Itaú",
+            "rate": 13.76,
+            "amount": 24866722410,
+            "loans": 87
+          },
+          {
+            "entity": "Banco Davivienda",
+            "rate": 14.08,
+            "amount": 188602441020,
+            "loans": 842
+          },
+          {
+            "entity": "Bancolombia",
+            "rate": 14.1,
+            "amount": 232180636409,
+            "loans": 841
+          },
+          {
+            "entity": "Banco de Bogotá",
+            "rate": 14.32,
+            "amount": 168021186839,
+            "loans": 962
+          },
+          {
+            "entity": "Banco de Occidente",
+            "rate": 14.32,
+            "amount": 46898645873,
+            "loans": 162
+          },
+          {
+            "entity": "BBVA Colombia",
+            "rate": 14.39,
+            "amount": 40695838549,
+            "loans": 223
+          },
+          {
+            "entity": "Banco Davibank",
+            "rate": 14.52,
+            "amount": 37627965070,
+            "loans": 168
+          },
+          {
+            "entity": "Banco Unión",
+            "rate": 16.99,
+            "amount": 3607369406,
+            "loans": 15
+          }
+        ]
+      },
+      "vis": {
+        "weightedRate": 13.23,
+        "amount": 635664278397,
+        "loans": 6120,
+        "entities": [
+          {
+            "entity": "Banagrario",
+            "rate": 10.89,
+            "amount": 8767053883,
+            "loans": 116
+          },
+          {
+            "entity": "Fondo Nacional del Ahorro",
+            "rate": 10.94,
+            "amount": 62085005404,
+            "loans": 596
+          },
+          {
+            "entity": "BBVA Colombia",
+            "rate": 12.08,
+            "amount": 42132889253,
+            "loans": 429
+          },
+          {
+            "entity": "Banco Caja Social S.A.",
+            "rate": 12.2,
+            "amount": 70076106775,
+            "loans": 948
+          },
+          {
+            "entity": "AV Villas",
+            "rate": 12.57,
+            "amount": 12313367516,
+            "loans": 120
+          },
+          {
+            "entity": "Cotrafa",
+            "rate": 12.65,
+            "amount": 1935668218,
+            "loans": 19
+          },
+          {
+            "entity": "Confiar",
+            "rate": 12.82,
+            "amount": 4391428708,
+            "loans": 59
+          },
+          {
+            "entity": "Banco Davivienda",
+            "rate": 13.59,
+            "amount": 135832640071,
+            "loans": 1282
+          },
+          {
+            "entity": "Bancolombia",
+            "rate": 13.8,
+            "amount": 138548720058,
+            "loans": 1159
+          },
+          {
+            "entity": "Banco de Bogotá",
+            "rate": 14.21,
+            "amount": 141559829793,
+            "loans": 1188
+          },
+          {
+            "entity": "La Hipotecaria",
+            "rate": 14.36,
+            "amount": 866477059,
+            "loans": 13
+          },
+          {
+            "entity": "Banco de Occidente",
+            "rate": 14.54,
+            "amount": 3761511746,
+            "loans": 32
+          },
+          {
+            "entity": "Banco Davibank",
+            "rate": 14.59,
+            "amount": 9243448374,
+            "loans": 123
+          },
+          {
+            "entity": "Banco Unión",
+            "rate": 15.99,
+            "amount": 3491388539,
+            "loans": 29
+          }
+        ]
+      }
+    },
+    {
+      "month": "2026-04",
+      "noVis": {
+        "weightedRate": 14.31,
+        "amount": 809787264557,
+        "loans": 3724,
+        "entities": [
+          {
+            "entity": "Fondo Nacional del Ahorro",
+            "rate": 11.76,
+            "amount": 18856978636,
+            "loans": 86
+          },
+          {
+            "entity": "Banco Caja Social S.A.",
+            "rate": 12.44,
+            "amount": 64632477192,
+            "loans": 369
+          },
+          {
+            "entity": "Banagrario",
+            "rate": 12.74,
+            "amount": 9820286240,
+            "loans": 69
+          },
+          {
+            "entity": "Confiar",
+            "rate": 13.52,
+            "amount": 3432368427,
+            "loans": 17
+          },
+          {
+            "entity": "AV Villas",
+            "rate": 13.59,
+            "amount": 22647602853,
+            "loans": 109
+          },
+          {
+            "entity": "Bancoomeva",
+            "rate": 13.67,
+            "amount": 5433529800,
+            "loans": 21
+          },
+          {
+            "entity": "Itaú",
+            "rate": 13.9,
+            "amount": 23704555959,
+            "loans": 94
+          },
+          {
+            "entity": "Banco Davivienda",
+            "rate": 14.26,
+            "amount": 172806057092,
+            "loans": 729
+          },
+          {
+            "entity": "BBVA Colombia",
+            "rate": 14.37,
+            "amount": 43566270519,
+            "loans": 234
+          },
+          {
+            "entity": "Banco Davibank",
+            "rate": 14.56,
+            "amount": 45769510811,
+            "loans": 252
+          },
+          {
+            "entity": "Banco de Occidente",
+            "rate": 14.7,
+            "amount": 48043543499,
+            "loans": 175
+          },
+          {
+            "entity": "Bancolombia",
+            "rate": 14.82,
+            "amount": 224014799409,
+            "loans": 830
+          },
+          {
+            "entity": "Banco de Bogotá",
+            "rate": 14.87,
+            "amount": 124689688271,
+            "loans": 726
+          },
+          {
+            "entity": "Banco Unión",
+            "rate": 17.15,
+            "amount": 2197595848,
+            "loans": 11
+          }
+        ]
+      },
+      "vis": {
+        "weightedRate": 13.48,
+        "amount": 517967216383,
+        "loans": 5130,
+        "entities": [
+          {
+            "entity": "Fondo Nacional del Ahorro",
+            "rate": 10.93,
+            "amount": 42472392895,
+            "loans": 392
+          },
+          {
+            "entity": "Banagrario",
+            "rate": 11.56,
+            "amount": 9247556727,
+            "loans": 113
+          },
+          {
+            "entity": "BBVA Colombia",
+            "rate": 12.44,
+            "amount": 49728805091,
+            "loans": 498
+          },
+          {
+            "entity": "Banco Caja Social S.A.",
+            "rate": 12.52,
+            "amount": 63742913536,
+            "loans": 915
+          },
+          {
+            "entity": "Cotrafa",
+            "rate": 12.76,
+            "amount": 1894089993,
+            "loans": 18
+          },
+          {
+            "entity": "AV Villas",
+            "rate": 12.94,
+            "amount": 12078962035,
+            "loans": 117
+          },
+          {
+            "entity": "Confiar",
+            "rate": 12.97,
+            "amount": 4983915289,
+            "loans": 82
+          },
+          {
+            "entity": "Bancoomeva",
+            "rate": 13.21,
+            "amount": 768220000,
+            "loans": 7
+          },
+          {
+            "entity": "Banco Davivienda",
+            "rate": 13.82,
+            "amount": 128901835206,
+            "loans": 1208
+          },
+          {
+            "entity": "Banco de Occidente",
+            "rate": 14.33,
+            "amount": 5398432862,
+            "loans": 45
+          },
+          {
+            "entity": "Bancolombia",
+            "rate": 14.37,
+            "amount": 107330814026,
+            "loans": 869
+          },
+          {
+            "entity": "Banco de Bogotá",
+            "rate": 14.57,
+            "amount": 81199275956,
+            "loans": 692
+          },
+          {
+            "entity": "Banco Davibank",
+            "rate": 14.83,
+            "amount": 8520805498,
+            "loans": 159
+          },
+          {
+            "entity": "Credifamilia",
+            "rate": 15.99,
+            "amount": 432914337,
+            "loans": 5
+          },
+          {
+            "entity": "Banco Unión",
+            "rate": 16.25,
+            "amount": 1174532932,
+            "loans": 9
+          }
+        ]
+      }
+    },
+    {
+      "month": "2026-05",
+      "noVis": {
+        "weightedRate": 14.74,
+        "amount": 1341405382487,
+        "loans": 5827,
+        "entities": [
+          {
+            "entity": "Fondo Nacional del Ahorro",
+            "rate": 11.96,
+            "amount": 41339558223,
+            "loans": 186
+          },
+          {
+            "entity": "Banagrario",
+            "rate": 13.09,
+            "amount": 16686165098,
+            "loans": 107
+          },
+          {
+            "entity": "Banco Caja Social S.A.",
+            "rate": 13.31,
+            "amount": 94115312229,
+            "loans": 558
+          },
+          {
+            "entity": "Bancoomeva",
+            "rate": 13.58,
+            "amount": 4719973000,
+            "loans": 24
+          },
+          {
+            "entity": "Itaú",
+            "rate": 13.65,
+            "amount": 57758172746,
+            "loans": 202
+          },
+          {
+            "entity": "AV Villas",
+            "rate": 13.69,
+            "amount": 42681418789,
+            "loans": 159
+          },
+          {
+            "entity": "Confiar",
+            "rate": 14.43,
+            "amount": 2338800000,
+            "loans": 14
+          },
+          {
+            "entity": "Banco Davibank",
+            "rate": 14.52,
+            "amount": 69296477530,
+            "loans": 317
+          },
+          {
+            "entity": "Banco de Occidente",
+            "rate": 14.72,
+            "amount": 84663889067,
+            "loans": 292
+          },
+          {
+            "entity": "BBVA Colombia",
+            "rate": 14.79,
+            "amount": 79792871177,
+            "loans": 380
+          },
+          {
+            "entity": "Banco Davivienda",
+            "rate": 14.84,
+            "amount": 277999685158,
+            "loans": 1126
+          },
+          {
+            "entity": "Bancolombia",
+            "rate": 15.28,
+            "amount": 355706813078,
+            "loans": 1263
+          },
+          {
+            "entity": "Banco de Bogotá",
+            "rate": 15.57,
+            "amount": 208622159377,
+            "loans": 1167
+          },
+          {
+            "entity": "Banco Unión",
+            "rate": 17.4,
+            "amount": 4793992721,
+            "loans": 24
+          }
+        ]
+      },
+      "vis": {
+        "weightedRate": 13.68,
+        "amount": 884617524159,
+        "loans": 8435,
+        "entities": [
+          {
+            "entity": "Fondo Nacional del Ahorro",
+            "rate": 10.87,
+            "amount": 93628302820,
+            "loans": 922
+          },
+          {
+            "entity": "Banagrario",
+            "rate": 12.08,
+            "amount": 15809895054,
+            "loans": 186
+          },
+          {
+            "entity": "Bancoomeva",
+            "rate": 12.57,
+            "amount": 2068857000,
+            "loans": 15
+          },
+          {
+            "entity": "Banco Caja Social S.A.",
+            "rate": 12.75,
+            "amount": 113536482871,
+            "loans": 1527
+          },
+          {
+            "entity": "BBVA Colombia",
+            "rate": 12.85,
+            "amount": 69607356769,
+            "loans": 700
+          },
+          {
+            "entity": "Cotrafa",
+            "rate": 13.3,
+            "amount": 2218163782,
+            "loans": 24
+          },
+          {
+            "entity": "AV Villas",
+            "rate": 13.43,
+            "amount": 17129912189,
+            "loans": 168
+          },
+          {
+            "entity": "Confiar",
+            "rate": 13.48,
+            "amount": 7919929527,
+            "loans": 91
+          },
+          {
+            "entity": "Banco Davivienda",
+            "rate": 14.07,
+            "amount": 211846033759,
+            "loans": 1914
+          },
+          {
+            "entity": "Banco Davibank",
+            "rate": 14.59,
+            "amount": 11448336304,
+            "loans": 149
+          },
+          {
+            "entity": "Banco de Bogotá",
+            "rate": 14.68,
+            "amount": 143227032966,
+            "loans": 1182
+          },
+          {
+            "entity": "Banco de Occidente",
+            "rate": 14.76,
+            "amount": 8924454855,
+            "loans": 70
+          },
+          {
+            "entity": "Bancolombia",
+            "rate": 14.81,
+            "amount": 183030202145,
+            "loans": 1444
+          },
+          {
+            "entity": "Credifamilia",
+            "rate": 16.14,
+            "amount": 1282926102,
+            "loans": 17
+          },
+          {
+            "entity": "Banco Unión",
+            "rate": 16.24,
+            "amount": 2630608418,
+            "loans": 21
+          }
+        ]
+      }
+    },
+    {
+      "month": "2026-06",
+      "noVis": {
+        "weightedRate": 15.1,
+        "amount": 794187934830,
+        "loans": 3478,
+        "entities": [
+          {
+            "entity": "Fondo Nacional del Ahorro",
+            "rate": 11.75,
+            "amount": 27173247852,
+            "loans": 121
+          },
+          {
+            "entity": "Bancoomeva",
+            "rate": 13.17,
+            "amount": 5061350000,
+            "loans": 24
+          },
+          {
+            "entity": "Banagrario",
+            "rate": 13.65,
+            "amount": 12823714656,
+            "loans": 83
+          },
+          {
+            "entity": "AV Villas",
+            "rate": 13.78,
+            "amount": 21751974589,
+            "loans": 88
+          },
+          {
+            "entity": "Banco Caja Social S.A.",
+            "rate": 13.89,
+            "amount": 50300322053,
+            "loans": 300
+          },
+          {
+            "entity": "Itaú",
+            "rate": 14,
+            "amount": 25635865545,
+            "loans": 94
+          },
+          {
+            "entity": "Confiar",
+            "rate": 14.75,
+            "amount": 1199900000,
+            "loans": 7
+          },
+          {
+            "entity": "Banco de Occidente",
+            "rate": 14.8,
+            "amount": 42477515179,
+            "loans": 132
+          },
+          {
+            "entity": "Banco Davibank",
+            "rate": 15.02,
+            "amount": 33663634705,
+            "loans": 159
+          },
+          {
+            "entity": "BBVA Colombia",
+            "rate": 15.03,
+            "amount": 36126780139,
+            "loans": 179
+          },
+          {
+            "entity": "Banco Davivienda",
+            "rate": 15.27,
+            "amount": 166049718914,
+            "loans": 680
+          },
+          {
+            "entity": "Bancolombia",
+            "rate": 15.68,
+            "amount": 246397674385,
+            "loans": 893
+          },
+          {
+            "entity": "Banco de Bogotá",
+            "rate": 15.73,
+            "amount": 123055930868,
+            "loans": 707
+          },
+          {
+            "entity": "Banco Unión",
+            "rate": 17.75,
+            "amount": 2440305946,
+            "loans": 10
+          }
+        ]
+      },
+      "vis": {
+        "weightedRate": 14.14,
+        "amount": 552969060148,
+        "loans": 5079,
+        "entities": [
+          {
+            "entity": "Fondo Nacional del Ahorro",
+            "rate": 10.92,
+            "amount": 40868321477,
+            "loans": 405
+          },
+          {
+            "entity": "Bancoomeva",
+            "rate": 12.49,
+            "amount": 916566967,
+            "loans": 7
+          },
+          {
+            "entity": "Banagrario",
+            "rate": 12.75,
+            "amount": 12807227181,
+            "loans": 145
+          },
+          {
+            "entity": "BBVA Colombia",
+            "rate": 13.33,
+            "amount": 30712010501,
+            "loans": 310
+          },
+          {
+            "entity": "Banco Caja Social S.A.",
+            "rate": 13.41,
+            "amount": 62528227491,
+            "loans": 833
+          },
+          {
+            "entity": "AV Villas",
+            "rate": 13.41,
+            "amount": 10206468772,
+            "loans": 97
+          },
+          {
+            "entity": "Confiar",
+            "rate": 13.77,
+            "amount": 4865491197,
+            "loans": 75
+          },
+          {
+            "entity": "Cotrafa",
+            "rate": 14.02,
+            "amount": 1692022504,
+            "loans": 20
+          },
+          {
+            "entity": "Banco Davivienda",
+            "rate": 14.29,
+            "amount": 159060346539,
+            "loans": 1345
+          },
+          {
+            "entity": "Banco de Bogotá",
+            "rate": 14.77,
+            "amount": 89865772406,
+            "loans": 728
+          },
+          {
+            "entity": "Banco Davibank",
+            "rate": 14.8,
+            "amount": 5924419509,
+            "loans": 66
+          },
+          {
+            "entity": "Bancolombia",
+            "rate": 15.19,
+            "amount": 123969092707,
+            "loans": 976
+          },
+          {
+            "entity": "Banco de Occidente",
+            "rate": 15.32,
+            "amount": 6661547952,
+            "loans": 47
+          },
+          {
+            "entity": "Banco Unión",
+            "rate": 16.38,
+            "amount": 2408043136,
+            "loans": 19
+          },
+          {
+            "entity": "Credifamilia",
+            "rate": 16.47,
+            "amount": 483501809,
+            "loans": 6
+          }
+        ]
+      }
+    },
+    {
+      "month": "2026-07",
+      "noVis": {
+        "weightedRate": 15.21,
+        "amount": 1090356336438,
+        "loans": 4637,
+        "entities": [
+          {
+            "entity": "Fondo Nacional del Ahorro",
+            "rate": 11.78,
+            "amount": 40200720102,
+            "loans": 170
+          },
+          {
+            "entity": "Bancoomeva",
+            "rate": 13.28,
+            "amount": 6915884124,
+            "loans": 29
+          },
+          {
+            "entity": "Itaú",
+            "rate": 13.73,
+            "amount": 41716284346,
+            "loans": 140
+          },
+          {
+            "entity": "AV Villas",
+            "rate": 13.76,
+            "amount": 48936066328,
+            "loans": 170
+          },
+          {
+            "entity": "Banagrario",
+            "rate": 13.76,
+            "amount": 14308158671,
+            "loans": 96
+          },
+          {
+            "entity": "Banco Caja Social S.A.",
+            "rate": 14.59,
+            "amount": 75713885177,
+            "loans": 443
+          },
+          {
+            "entity": "Confiar",
+            "rate": 14.92,
+            "amount": 2837510131,
+            "loans": 19
+          },
+          {
+            "entity": "Banco de Occidente",
+            "rate": 14.98,
+            "amount": 74581205384,
+            "loans": 234
+          },
+          {
+            "entity": "Lambda Bank",
+            "rate": 15.12,
+            "amount": 53440109892,
+            "loans": 225
+          },
+          {
+            "entity": "BBVA Colombia",
+            "rate": 15.48,
+            "amount": 64736556907,
+            "loans": 316
+          },
+          {
+            "entity": "Banco Davivienda",
+            "rate": 15.61,
+            "amount": 203834603484,
+            "loans": 818
+          },
+          {
+            "entity": "Bancolombia",
+            "rate": 15.73,
+            "amount": 313595856996,
+            "loans": 1106
+          },
+          {
+            "entity": "Banco de Bogotá",
+            "rate": 15.92,
+            "amount": 146429878822,
+            "loans": 850
+          },
+          {
+            "entity": "Credifamilia",
+            "rate": 16.68,
+            "amount": 266000000,
+            "loans": 7
+          },
+          {
+            "entity": "Banco Unión",
+            "rate": 17.97,
+            "amount": 2533616073,
+            "loans": 12
+          }
+        ]
+      },
+      "vis": {
+        "weightedRate": 14.19,
+        "amount": 741478899536,
+        "loans": 6762,
+        "entities": [
+          {
+            "entity": "Fondo Nacional del Ahorro",
+            "rate": 10.89,
+            "amount": 69182289703,
+            "loans": 649
+          },
+          {
+            "entity": "Bancoomeva",
+            "rate": 12.76,
+            "amount": 1933890100,
+            "loans": 15
+          },
+          {
+            "entity": "Banagrario",
+            "rate": 13.28,
+            "amount": 10260563058,
+            "loans": 108
+          },
+          {
+            "entity": "BBVA Colombia",
+            "rate": 13.46,
+            "amount": 59550797515,
+            "loans": 611
+          },
+          {
+            "entity": "AV Villas",
+            "rate": 13.59,
+            "amount": 13474836398,
+            "loans": 130
+          },
+          {
+            "entity": "Banco Caja Social S.A.",
+            "rate": 13.82,
+            "amount": 84601981860,
+            "loans": 1117
+          },
+          {
+            "entity": "Confiar",
+            "rate": 14.03,
+            "amount": 8178182516,
+            "loans": 148
+          },
+          {
+            "entity": "La Hipotecaria",
+            "rate": 14.25,
+            "amount": 408087227,
+            "loans": 5
+          },
+          {
+            "entity": "Banco Davivienda",
+            "rate": 14.42,
+            "amount": 205749186514,
+            "loans": 1661
+          },
+          {
+            "entity": "Lambda Bank",
+            "rate": 14.78,
+            "amount": 12654966810,
+            "loans": 120
+          },
+          {
+            "entity": "Cotrafa",
+            "rate": 14.78,
+            "amount": 1454592500,
+            "loans": 16
+          },
+          {
+            "entity": "Banco de Bogotá",
+            "rate": 15.09,
+            "amount": 94984376365,
+            "loans": 777
+          },
+          {
+            "entity": "Banco de Occidente",
+            "rate": 15.13,
+            "amount": 10419656825,
+            "loans": 78
+          },
+          {
+            "entity": "Bancolombia",
+            "rate": 15.2,
+            "amount": 164379918272,
+            "loans": 1288
+          },
+          {
+            "entity": "Banco Unión",
+            "rate": 16.58,
+            "amount": 2318832218,
+            "loans": 18
+          },
+          {
+            "entity": "Credifamilia",
+            "rate": 16.62,
+            "amount": 1926741654,
+            "loans": 21
+          }
+        ]
+      }
+    },
+    {
+      "month": "2026-08",
+      "noVis": {
+        "weightedRate": 15.37,
+        "amount": 674905887870,
+        "loans": 2870,
+        "entities": [
+          {
+            "entity": "Fondo Nacional del Ahorro",
+            "rate": 12.36,
+            "amount": 25494647006,
+            "loans": 108
+          },
+          {
+            "entity": "AV Villas",
+            "rate": 13.73,
+            "amount": 26865978826,
+            "loans": 103
+          },
+          {
+            "entity": "Banagrario",
+            "rate": 13.94,
+            "amount": 7844226032,
+            "loans": 55
+          },
+          {
+            "entity": "Banco Caja Social S.A.",
+            "rate": 14.95,
+            "amount": 51209135352,
+            "loans": 302
+          },
+          {
+            "entity": "Lambda Bank",
+            "rate": 15.33,
+            "amount": 35359788651,
+            "loans": 165
+          },
+          {
+            "entity": "Banco de Occidente",
+            "rate": 15.35,
+            "amount": 32855455472,
+            "loans": 110
+          },
+          {
+            "entity": "Banco de Bogotá",
+            "rate": 15.64,
+            "amount": 83168663609,
+            "loans": 495
+          },
+          {
+            "entity": "Banco Davivienda",
+            "rate": 15.67,
+            "amount": 140274704784,
+            "loans": 558
+          },
+          {
+            "entity": "Bancolombia",
+            "rate": 15.69,
+            "amount": 229565464661,
+            "loans": 787
+          },
+          {
+            "entity": "BBVA Colombia",
+            "rate": 15.71,
+            "amount": 38424273032,
+            "loans": 171
+          },
+          {
+            "entity": "Banco Unión",
+            "rate": 18,
+            "amount": 1189050445,
+            "loans": 5
+          }
+        ]
+      },
+      "vis": {
+        "weightedRate": 14.31,
+        "amount": 503547894890,
+        "loans": 4483,
+        "entities": [
+          {
+            "entity": "Fondo Nacional del Ahorro",
+            "rate": 11.55,
+            "amount": 49835562805,
+            "loans": 463
+          },
+          {
+            "entity": "BBVA Colombia",
+            "rate": 13.42,
+            "amount": 32439029002,
+            "loans": 326
+          },
+          {
+            "entity": "AV Villas",
+            "rate": 13.63,
+            "amount": 7680862403,
+            "loans": 70
+          },
+          {
+            "entity": "Banco de Occidente",
+            "rate": 14.11,
+            "amount": 3701373712,
+            "loans": 23
+          },
+          {
+            "entity": "Banco Caja Social S.A.",
+            "rate": 14.19,
+            "amount": 52689425990,
+            "loans": 717
+          },
+          {
+            "entity": "Banagrario",
+            "rate": 14.26,
+            "amount": 8584047717,
+            "loans": 94
+          },
+          {
+            "entity": "Confiar",
+            "rate": 14.36,
+            "amount": 3101258457,
+            "loans": 37
+          },
+          {
+            "entity": "Banco Davivienda",
+            "rate": 14.43,
+            "amount": 145111811947,
+            "loans": 1155
+          },
+          {
+            "entity": "Lambda Bank",
+            "rate": 14.76,
+            "amount": 9814506012,
+            "loans": 83
+          },
+          {
+            "entity": "Cotrafa",
+            "rate": 15.01,
+            "amount": 2329977127,
+            "loans": 22
+          },
+          {
+            "entity": "Banco de Bogotá",
+            "rate": 15.02,
+            "amount": 68918888460,
+            "loans": 556
+          },
+          {
+            "entity": "Bancolombia",
+            "rate": 15.19,
+            "amount": 117571260521,
+            "loans": 921
+          },
+          {
+            "entity": "Banco Unión",
+            "rate": 16.8,
+            "amount": 1421613552,
+            "loans": 12
+          }
+        ]
+      }
+    },
+    {
+      "month": "2026-09",
+      "noVis": {
+        "weightedRate": 15.46,
+        "amount": 826583320942,
+        "loans": 3501,
+        "entities": [
+          {
+            "entity": "Fondo Nacional del Ahorro",
+            "rate": 12.48,
+            "amount": 26411751613,
+            "loans": 124
+          },
+          {
+            "entity": "AV Villas",
+            "rate": 13.79,
+            "amount": 27610179904,
+            "loans": 110
+          },
+          {
+            "entity": "Bancoomeva",
+            "rate": 14.8,
+            "amount": 5340191178,
+            "loans": 23
+          },
+          {
+            "entity": "Confiar",
+            "rate": 15.02,
+            "amount": 3084932036,
+            "loans": 18
+          },
+          {
+            "entity": "Banagrario",
+            "rate": 15.11,
+            "amount": 16512350225,
+            "loans": 108
+          },
+          {
+            "entity": "Banco de Occidente",
+            "rate": 15.16,
+            "amount": 54067995667,
+            "loans": 176
+          },
+          {
+            "entity": "Lambda Bank",
+            "rate": 15.42,
+            "amount": 39015859110,
+            "loans": 167
+          },
+          {
+            "entity": "Banco Caja Social S.A.",
+            "rate": 15.44,
+            "amount": 52240633172,
+            "loans": 325
+          },
+          {
+            "entity": "Banco Davivienda",
+            "rate": 15.65,
+            "amount": 176773599450,
+            "loans": 684
+          },
+          {
+            "entity": "BBVA Colombia",
+            "rate": 15.67,
+            "amount": 55051986725,
+            "loans": 260
+          },
+          {
+            "entity": "Bancolombia",
+            "rate": 15.69,
+            "amount": 245236061934,
+            "loans": 828
+          },
+          {
+            "entity": "Banco de Bogotá",
+            "rate": 15.88,
+            "amount": 122838962328,
+            "loans": 658
+          },
+          {
+            "entity": "Credifamilia",
+            "rate": 16.85,
+            "amount": 507900000,
+            "loans": 10
+          },
+          {
+            "entity": "Banco Unión",
+            "rate": 18,
+            "amount": 1407917600,
+            "loans": 8
+          }
+        ]
+      },
+      "vis": {
+        "weightedRate": 14.39,
+        "amount": 569921593166,
+        "loans": 5113,
+        "entities": [
+          {
+            "entity": "Fondo Nacional del Ahorro",
+            "rate": 11.52,
+            "amount": 51881263925,
+            "loans": 474
+          },
+          {
+            "entity": "BBVA Colombia",
+            "rate": 13.34,
+            "amount": 39966283984,
+            "loans": 402
+          },
+          {
+            "entity": "AV Villas",
+            "rate": 13.59,
+            "amount": 9102937214,
+            "loans": 80
+          },
+          {
+            "entity": "Banco Caja Social S.A.",
+            "rate": 14.32,
+            "amount": 65455882064,
+            "loans": 857
+          },
+          {
+            "entity": "Bancoomeva",
+            "rate": 14.32,
+            "amount": 1216047398,
+            "loans": 8
+          },
+          {
+            "entity": "Confiar",
+            "rate": 14.34,
+            "amount": 5590498654,
+            "loans": 122
+          },
+          {
+            "entity": "Banagrario",
+            "rate": 14.44,
+            "amount": 11293953028,
+            "loans": 129
+          },
+          {
+            "entity": "Banco Davivienda",
+            "rate": 14.48,
+            "amount": 156384310992,
+            "loans": 1251
+          },
+          {
+            "entity": "Lambda Bank",
+            "rate": 14.71,
+            "amount": 9226104824,
+            "loans": 83
+          },
+          {
+            "entity": "Banco de Bogotá",
+            "rate": 15.15,
+            "amount": 74886028740,
+            "loans": 591
+          },
+          {
+            "entity": "Cotrafa",
+            "rate": 15.17,
+            "amount": 1830837180,
+            "loans": 18
+          },
+          {
+            "entity": "Bancolombia",
+            "rate": 15.2,
+            "amount": 130910115248,
+            "loans": 1001
+          },
+          {
+            "entity": "Banco de Occidente",
+            "rate": 15.74,
+            "amount": 9037623458,
+            "loans": 65
+          },
+          {
+            "entity": "La Hipotecaria",
+            "rate": 16.37,
+            "amount": 370755642,
+            "loans": 6
+          },
+          {
+            "entity": "Banco Unión",
+            "rate": 16.77,
+            "amount": 1717158682,
+            "loans": 12
+          },
+          {
+            "entity": "Credifamilia",
+            "rate": 16.84,
+            "amount": 1051792133,
+            "loans": 14
+          }
+        ]
+      }
+    },
+    {
+      "month": "2026-10",
+      "noVis": {
+        "weightedRate": 15.39,
+        "amount": 1173087884595,
+        "loans": 5012,
+        "entities": [
+          {
+            "entity": "Fondo Nacional del Ahorro",
+            "rate": 12.44,
+            "amount": 53311744985,
+            "loans": 224
+          },
+          {
+            "entity": "AV Villas",
+            "rate": 14.27,
+            "amount": 50935484814,
+            "loans": 167
+          },
+          {
+            "entity": "Banagrario",
+            "rate": 14.89,
+            "amount": 17918117616,
+            "loans": 124
+          },
+          {
+            "entity": "Banco de Occidente",
+            "rate": 15.05,
+            "amount": 97109374433,
+            "loans": 315
+          },
+          {
+            "entity": "BBVA Colombia",
+            "rate": 15.15,
+            "amount": 98274589256,
+            "loans": 458
+          },
+          {
+            "entity": "Confiar",
+            "rate": 15.28,
+            "amount": 1934412262,
+            "loans": 13
+          },
+          {
+            "entity": "Bancoomeva",
+            "rate": 15.33,
+            "amount": 6112673125,
+            "loans": 26
+          },
+          {
+            "entity": "Lambda Bank",
+            "rate": 15.54,
+            "amount": 73272554721,
+            "loans": 276
+          },
+          {
+            "entity": "Banco Caja Social S.A.",
+            "rate": 15.63,
+            "amount": 70086457252,
+            "loans": 454
+          },
+          {
+            "entity": "Banco Davivienda",
+            "rate": 15.67,
+            "amount": 224547920236,
+            "loans": 861
+          },
+          {
+            "entity": "Bancolombia",
+            "rate": 15.77,
+            "amount": 298645541221,
+            "loans": 1067
+          },
+          {
+            "entity": "Banco de Bogotá",
+            "rate": 15.77,
+            "amount": 177109321088,
+            "loans": 1010
+          },
+          {
+            "entity": "Banco Unión",
+            "rate": 18,
+            "amount": 2688658998,
+            "loans": 10
+          }
+        ]
+      },
+      "vis": {
+        "weightedRate": 14.27,
+        "amount": 898151964104,
+        "loans": 8021,
+        "entities": [
+          {
+            "entity": "Fondo Nacional del Ahorro",
+            "rate": 11.5,
+            "amount": 98826679372,
+            "loans": 856
+          },
+          {
+            "entity": "BBVA Colombia",
+            "rate": 13.11,
+            "amount": 66402434169,
+            "loans": 641
+          },
+          {
+            "entity": "AV Villas",
+            "rate": 13.55,
+            "amount": 17321328064,
+            "loans": 148
+          },
+          {
+            "entity": "Banco de Occidente",
+            "rate": 14.19,
+            "amount": 14697138379,
+            "loans": 108
+          },
+          {
+            "entity": "Confiar",
+            "rate": 14.46,
+            "amount": 9610384629,
+            "loans": 145
+          },
+          {
+            "entity": "Banco Davivienda",
+            "rate": 14.49,
+            "amount": 261700594886,
+            "loans": 2153
+          },
+          {
+            "entity": "Lambda Bank",
+            "rate": 14.49,
+            "amount": 19751187732,
+            "loans": 179
+          },
+          {
+            "entity": "Banco Caja Social S.A.",
+            "rate": 14.54,
+            "amount": 99801177144,
+            "loans": 1300
+          },
+          {
+            "entity": "Banagrario",
+            "rate": 14.57,
+            "amount": 15253927914,
+            "loans": 178
+          },
+          {
+            "entity": "Bancoomeva",
+            "rate": 14.57,
+            "amount": 2323574382,
+            "loans": 17
+          },
+          {
+            "entity": "Banco de Bogotá",
+            "rate": 15.1,
+            "amount": 105382058307,
+            "loans": 846
+          },
+          {
+            "entity": "Bancolombia",
+            "rate": 15.21,
+            "amount": 179230217635,
+            "loans": 1387
+          },
+          {
+            "entity": "Cotrafa",
+            "rate": 15.24,
+            "amount": 1968322707,
+            "loans": 17
+          },
+          {
+            "entity": "Credifamilia",
+            "rate": 15.56,
+            "amount": 1736783158,
+            "loans": 16
+          },
+          {
+            "entity": "Banco Unión",
+            "rate": 16.91,
+            "amount": 4106260885,
+            "loans": 29
+          }
+        ]
+      }
+    }
+  ]
 }
