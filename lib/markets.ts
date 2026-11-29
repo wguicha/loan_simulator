@@ -22,6 +22,10 @@ export interface MarketConfig {
     decimalSeparator: string;
     /** Tipos de tasa disponibles, con la jerga local. El primero es el predeterminado. */
     rateKinds: { kind: RateKind; label: string }[];
+    /** Comisión por amortización anticipada: valor sugerido e impuesto sobre la comisión. Sin definir = no se muestra el campo. */
+    prepaymentFee?: { defaultPercent: number; taxOnFeePercent?: number };
+    /** Fuentes legales que respaldan las notas del mercado. */
+    legalSources: { label: string; url: string }[];
     /** Valores de ejemplo para los campos. */
     example: { amount: number; rate: number; years: number; monthlyExtra: number };
 }
@@ -41,6 +45,12 @@ export const MARKETS: Record<MarketId, MarketConfig> = {
             { kind: 'nominalAnnual', label: 'NMV' },
             { kind: 'monthly', label: 'MV' },
         ],
+        legalSources: [
+            {
+                label: 'Ley 546 de 1999 (Superintendencia Financiera de Colombia)',
+                url: 'https://www.superfinanciera.gov.co/publicaciones/18864/normativaconceptos-y-jurisprudencia-conceptoshistorico-doctrina-y-conceptos-anteriores-superintendencias-bancaria-y-de-valores-doctrinas-y-conceptos-financieros-indice-general-creditos-de-vivienda-18864',
+            },
+        ],
         example: { amount: 200_000_000, rate: 13, years: 20, monthlyExtra: 200_000 },
     },
     pt: {
@@ -56,6 +66,17 @@ export const MARKETS: Record<MarketId, MarketConfig> = {
             { kind: 'nominalAnnual', label: 'TAN' },
             { kind: 'effectiveAnnual', label: 'TAE' },
             { kind: 'monthly', label: 'Mensal' },
+        ],
+        prepaymentFee: { defaultPercent: 0.5, taxOnFeePercent: 4 },
+        legalSources: [
+            {
+                label: 'Decreto-Lei n.º 74-A/2017 (Banco de Portugal)',
+                url: 'https://www.bportugal.pt/sites/default/files/anexos/legislacoes/447011722_4.doc.pdf',
+            },
+            {
+                label: 'OE2027: aprovada a suspensão da comissão de reembolso antecipado (DN, 18/11/2026)',
+                url: 'https://www.dn.pt/pol%C3%ADtica/oe2027-aprovada-a-suspenso-da-comisso-de-reembolso-antecipado-de-crditos-habitao',
+            },
         ],
         example: { amount: 150_000, rate: 3.5, years: 30, monthlyExtra: 100 },
     },
@@ -73,6 +94,13 @@ export const MARKETS: Record<MarketId, MarketConfig> = {
             { kind: 'effectiveAnnual', label: 'TAE' },
             { kind: 'monthly', label: 'Mensual' },
         ],
+        prepaymentFee: { defaultPercent: 0.25 },
+        legalSources: [
+            {
+                label: 'Banco de España: comisión por amortización anticipada (Ley 5/2019)',
+                url: 'https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/comisiones/comisionesproductosbancarios/compensacion-o-comision-por-reembolso-o-amortizacion-anticipada-total-o-parcial.html',
+            },
+        ],
         example: { amount: 150_000, rate: 3, years: 25, monthlyExtra: 100 },
     },
     us: {
@@ -88,6 +116,12 @@ export const MARKETS: Record<MarketId, MarketConfig> = {
             { kind: 'nominalAnnual', label: 'Annual rate' },
             { kind: 'effectiveAnnual', label: 'APY' },
             { kind: 'monthly', label: 'Monthly' },
+        ],
+        legalSources: [
+            {
+                label: 'CFPB: What is a prepayment penalty?',
+                url: 'https://www.consumerfinance.gov/ask-cfpb/what-is-a-prepayment-penalty-en-1957/',
+            },
         ],
         example: { amount: 300_000, rate: 6.5, years: 30, monthlyExtra: 200 },
     },

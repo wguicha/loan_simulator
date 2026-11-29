@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useMemo, useState } from 'react';
-import { compareStrategies, toMonthlyRate, type Comparison, type RateKind } from '@/lib/engine';
+import { compareStrategies, prepaymentFeeCost, toMonthlyRate, type Comparison, type RateKind } from '@/lib/engine';
 import { MARKETS, type MarketId } from '@/lib/markets';
 import type { Dictionary } from '@/lib/i18n/types';
 import NumberField from './NumberField';
@@ -36,6 +36,7 @@ const Simulator: React.FC<Props> = ({ marketId, dict, children }) => {
     const [periodicEvery, setPeriodicEvery] = useState<6 | 12>(12);
     const [lumpAmount, setLumpAmount] = useState<number | undefined>();
     const [lumpMonth, setLumpMonth] = useState<number | undefined>(12);
+    const [feePercent, setFeePercent] = useState<number | undefined>(market.prepaymentFee?.defaultPercent);
 
     const months = Math.min(MAX_MONTHS, Math.round((term ?? 0) * (termUnit === 'years' ? 12 : 1)));
 
@@ -72,6 +73,9 @@ const Simulator: React.FC<Props> = ({ marketId, dict, children }) => {
 
     const startYear = new Date().getFullYear();
     const saved = comparison && comparison.hasExtras ? comparison.base.months - comparison.reduceTerm.months : 0;
+    const feeTax = market.prepaymentFee?.taxOnFeePercent ?? 0;
+    const feeFor = (totalExtra: number) => (market.prepaymentFee ? prepaymentFeeCost(totalExtra, feePercent ?? 0, feeTax) : 0);
+    const hasFee = !!market.prepaymentFee && (feePercent ?? 0) > 0;
     const fill = (text: string, values: Record<string, string>) =>
         Object.entries(values).reduce((t, [k, v]) => t.replace(`{${k}}`, v), text);
 
@@ -156,6 +160,20 @@ const Simulator: React.FC<Props> = ({ marketId, dict, children }) => {
                             />
                             <NumberField id="lumpMonth" label={f.lumpMonth} value={lumpMonth} onChange={setLumpMonth} market={market} />
                         </div>
+                        {market.prepaymentFee && (
+                            <div className={styles.feeBlock}>
+                                <NumberField
+                                    id="fee"
+                                    label={f.fee}
+                                    value={feePercent}
+                                    onChange={setFeePercent}
+                                    market={market}
+                                    decimals={2}
+                                    suffix=" %"
+                                />
+                                {f.feeHint && <p className={styles.hint}>{f.feeHint}</p>}
+                            </div>
+                        )}
                     </section>
                     <div className={styles.heroResult} aria-live="polite">
                         {!comparison && <p className={styles.heroEmpty}>{r.empty}</p>}
@@ -164,7 +182,7 @@ const Simulator: React.FC<Props> = ({ marketId, dict, children }) => {
                                 <p className={styles.heroBig}>{dur(saved)}</p>
                                 <p className={styles.heroLine}>
                                     {fill(r.heroLine, {
-                                        amount: moneyRound(comparison.base.totalInterest - comparison.reduceTerm.totalInterest),
+                                        amount: moneyRound(comparison.base.totalInterest - comparison.reduceTerm.totalInterest - feeFor(comparison.reduceTerm.totalExtra)),
                                     })}
                                 </p>
                                 <YearStrip
@@ -229,9 +247,15 @@ const Simulator: React.FC<Props> = ({ marketId, dict, children }) => {
                                             ))}
                                         </tr>
                                         <tr>
-                                            <th scope="row">{r.finalPayment}</th>
+                                            <th scope="row">{r.paymentAfterYear}</th>
                                             {scenarios.map((s) => (
-                                                <td key={s.key}>{money(s.res.finalPayment)}</td>
+                                                <td key={s.key}>{money(s.res.paymentAfterYear)}</td>
+                                            ))}
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">{r.averagePayment}</th>
+                                            {scenarios.map((s) => (
+                                                <td key={s.key}>{money(s.res.averagePayment)}</td>
                                             ))}
                                         </tr>
                                         <tr>
@@ -252,6 +276,26 @@ const Simulator: React.FC<Props> = ({ marketId, dict, children }) => {
                                                 ))}
                                             </tr>
                                         )}
+                                        {comparison.hasExtras && hasFee && (
+                                            <tr>
+                                                <th scope="row">{r.feeCost}</th>
+                                                {scenarios.map((s) => (
+                                                    <td key={s.key}>{s.key === 'base' ? '—' : moneyRound(feeFor(s.res.totalExtra))}</td>
+                                                ))}
+                                            </tr>
+                                        )}
+                                        {comparison.hasExtras && hasFee && (
+                                            <tr className={styles.savingsRow}>
+                                                <th scope="row">{r.netSaving}</th>
+                                                {scenarios.map((s) => (
+                                                    <td key={s.key}>
+                                                        {s.key === 'base'
+                                                            ? '—'
+                                                            : moneyRound(comparison.base.totalInterest - s.res.totalInterest - feeFor(s.res.totalExtra))}
+                                                    </td>
+                                                ))}
+                                            </tr>
+                                        )}
                                         {comparison.hasExtras && (
                                             <tr className={styles.savingsRow}>
                                                 <th scope="row">{r.timeSaved}</th>
@@ -268,7 +312,21 @@ const Simulator: React.FC<Props> = ({ marketId, dict, children }) => {
                                 </table>
                             </div>
                         )}
-                        {comparison?.hasExtras && <p className={styles.tip}>{r.tip}</p>}
+                        <div className={styles.tip}>
+                            <p>{r.tip}</p>
+                            <p className={styles.warning}>{r.changeWarning}</p>
+                            <p className={styles.sources}>
+                                {r.sourcesLabel}:{' '}
+                                {market.legalSources.map((src, i) => (
+                                    <React.Fragment key={src.url}>
+                                        {i > 0 && '; '}
+                                        <a href={src.url} target="_blank" rel="noopener noreferrer">
+                                            {src.label}
+                                        </a>
+                                    </React.Fragment>
+                                ))}
+                            </p>
+                        </div>
                     </section>
 
                     {comparison && (

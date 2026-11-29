@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { amortize, compareStrategies, extraForMonth } from './amortization';
+import { amortize, compareStrategies, extraForMonth, prepaymentFeeCost } from './amortization';
 import { fixedPayment, toMonthlyRate } from './rates';
 
 /** Copia del algoritmo anterior (hooks/useLoanCalculator.ts) para la prueba de regresión. */
@@ -110,5 +110,39 @@ describe('amortize', () => {
     it('entradas inválidas devuelven resultado vacío', () => {
         expect(amortize({ principal: 0, monthlyRate: 0.01, months: 12 }).months).toBe(0);
         expect(amortize({ principal: 1000, monthlyRate: 0.01, months: 0 }).months).toBe(0);
+    });
+
+    it('cuota tras 12 meses y promedio', () => {
+        const base = amortize({ principal, monthlyRate, months: 240 });
+        expect(base.paymentAfterYear).toBeCloseTo(base.initialPayment, 6);
+        expect(base.averagePayment).toBeCloseTo(base.initialPayment, 6);
+        const res = amortize({
+            principal, monthlyRate, months: 240, strategy: 'reducePayment',
+            extras: { monthlyAmount: 200_000 },
+        });
+        // La cuota del mes 13 ya refleja 12 recálculos y es menor que la inicial pero mayor que la final.
+        expect(res.paymentAfterYear).toBeLessThan(res.initialPayment);
+        expect(res.paymentAfterYear).toBeGreaterThan(res.finalPayment);
+        expect(res.averagePayment).toBeLessThan(res.initialPayment);
+        expect(res.averagePayment).toBeGreaterThan(res.finalPayment);
+        expect(res.paymentAfterYear).toBeCloseTo(res.rows[12].payment, 6);
+    });
+
+    it('crédito de menos de 13 meses usa la última cuota', () => {
+        const res = amortize({ principal: 1200, monthlyRate: 0, months: 6 });
+        expect(res.paymentAfterYear).toBe(200);
+    });
+});
+
+describe('prepaymentFeeCost', () => {
+    it('aplica comisión e impuesto sobre la comisión', () => {
+        expect(prepaymentFeeCost(10_000, 0.5)).toBeCloseTo(50, 10);
+        expect(prepaymentFeeCost(10_000, 0.5, 4)).toBeCloseTo(52, 10);
+        expect(prepaymentFeeCost(20_000, 2)).toBeCloseTo(400, 10);
+    });
+
+    it('sin abonos o sin comisión no cuesta nada', () => {
+        expect(prepaymentFeeCost(0, 2)).toBe(0);
+        expect(prepaymentFeeCost(1000, 0)).toBe(0);
     });
 });
