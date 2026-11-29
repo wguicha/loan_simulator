@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { compareStrategies, prepaymentFeeCost, toMonthlyRate, type Comparison, type RateKind } from '@/lib/engine';
 import { MARKETS, type MarketId } from '@/lib/markets';
 import type { Dictionary } from '@/lib/i18n/types';
@@ -37,6 +37,28 @@ const Simulator: React.FC<Props> = ({ marketId, dict, children }) => {
     const [lumpAmount, setLumpAmount] = useState<number | undefined>();
     const [lumpMonth, setLumpMonth] = useState<number | undefined>(12);
     const [feePercent, setFeePercent] = useState<number | undefined>(market.prepaymentFee?.defaultPercent);
+
+    // Enlaces compartibles: ?tasa=13.5&monto=200000000&plazo=20 (plazo en años). La tasa se toma como efectiva anual.
+    useEffect(() => {
+        const sp = new URLSearchParams(window.location.search);
+        const num = (k: string) => {
+            const v = Number(sp.get(k));
+            return sp.has(k) && Number.isFinite(v) && v > 0 ? v : undefined;
+        };
+        const tasa = num('tasa');
+        if (tasa !== undefined && tasa < 100) {
+            setRate(tasa);
+            if (market.rateKinds.some((k) => k.kind === 'effectiveAnnual')) setRateKind('effectiveAnnual');
+        }
+        const monto = num('monto');
+        if (monto !== undefined) setAmount(monto);
+        const plazo = num('plazo');
+        if (plazo !== undefined && plazo <= 50) {
+            setTerm(plazo);
+            setTermUnit('years');
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
 
     const months = Math.min(MAX_MONTHS, Math.round((term ?? 0) * (termUnit === 'years' ? 12 : 1)));
 
@@ -182,7 +204,11 @@ const Simulator: React.FC<Props> = ({ marketId, dict, children }) => {
                                 <p className={styles.heroBig}>{dur(saved)}</p>
                                 <p className={styles.heroLine}>
                                     {fill(r.heroLine, {
-                                        amount: moneyRound(comparison.base.totalInterest - comparison.reduceTerm.totalInterest - feeFor(comparison.reduceTerm.totalExtra)),
+                                        amount: moneyRound(
+                                            comparison.base.totalInterest -
+                                                comparison.reduceTerm.totalInterest -
+                                                feeFor(comparison.reduceTerm.totalExtra),
+                                        ),
                                     })}
                                 </p>
                                 <YearStrip
@@ -291,7 +317,11 @@ const Simulator: React.FC<Props> = ({ marketId, dict, children }) => {
                                                     <td key={s.key}>
                                                         {s.key === 'base'
                                                             ? '—'
-                                                            : moneyRound(comparison.base.totalInterest - s.res.totalInterest - feeFor(s.res.totalExtra))}
+                                                            : moneyRound(
+                                                                  comparison.base.totalInterest -
+                                                                      s.res.totalInterest -
+                                                                      feeFor(s.res.totalExtra),
+                                                              )}
                                                     </td>
                                                 ))}
                                             </tr>

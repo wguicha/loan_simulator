@@ -1,0 +1,251 @@
+.band {
+    background: var(--cobalt);
+    box-shadow: 0 0 0 100vmax var(--cobalt);
+    clip-path: inset(0 -100vmax);
+    margin-top: -1px;
+    padding: 1px 0 40px;
+    color: #fff;
+    margin-bottom: 28px;
+}
+
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.stat {
+    display: grid;
+    gap: 4px;
+}
+
+.statLabel {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.statValue {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-variation-settings: 'opsz' 96;
+    font-size: clamp(2.6rem, 6vw, 4.2rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--sun);
+}
+
+.statChange {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.grid {
+    display: grid;
+    gap: 24px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 24px;
+    min-width: 0;
+}
+
+.h2 {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    letter-spacing: -0.015em;
+    margin-bottom: 14px;
+}
+
+.tableHeader {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.tableHeader .h2 {
+    margin-bottom: 0;
+}
+
+.toggle {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    background: var(--paper);
+    border-radius: 999px;
+}
+
+.toggle button {
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.toggle .toggleOn {
+    background: var(--ink);
+    color: #fff;
+}
+
+.tableWrap {
+    overflow-x: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid #eef0f6;
+    text-align: right;
+    white-space: nowrap;
+    font-size: 0.925rem;
+}
+
+.table thead th {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.table th:first-child {
+    text-align: left;
+}
+
+.table tbody th,
+.table tfoot th {
+    text-align: left;
+    font-weight: 600;
+}
+
+.table tfoot th,
+.table tfoot td {
+    border-top: 2px solid var(--ink);
+    border-bottom: none;
+    font-weight: 700;
+}
+
+.table tbody th {
+    position: relative;
+    padding-left: 24px;
+}
+
+.below th::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    margin-top: -4px;
+    border-radius: 50%;
+    background: var(--cobalt);
+}
+
+.rate {
+    font-weight: 700;
+}
+
+.up {
+    color: #b42318;
+}
+
+.down {
+    color: #1f7a4d;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.sortBtn {
+    font: inherit;
+    font-weight: 600;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.sortBtn[aria-pressed='true'] {
+    color: var(--ink);
+}
+
+.simLink {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--cobalt);
+}
+
+.note {
+    margin-top: 12px;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.method {
+    display: grid;
+    gap: 8px;
+    padding-left: 20px;
+    color: #334061;
+    line-height: 1.55;
+}
+
+.method a {
+    color: var(--cobalt);
+}
+
+.warning {
+    margin-top: 16px;
+    padding: 12px 14px;
+    background: #fff6dc;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #4a3b0c;
+}
+
+.srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+
+@media (max-width: 640px) {
+    /* En móvil la tabla deja entidad, tasa y simular; el resto se ve en pantallas anchas. */
+    .table th:nth-child(3),
+    .table td:nth-child(3),
+    .table th:nth-child(4),
+    .table td:nth-child(4),
+    .table th:nth-child(5),
+    .table td:nth-child(5) {
+        display: none;
+    }
+
+    .table tbody th,
+    .table tfoot th {
+        white-space: normal;
+    }
+
+    .table th,
+    .table td {
+        padding: 8px 6px;
+        font-size: 0.875rem;
+    }
+}

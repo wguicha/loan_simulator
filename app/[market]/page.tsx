@@ -66,6 +66,11 @@ export default function MarketPage({ params }: { params: { market: string } }) {
                 <Simulator marketId={params.market} dict={dict}>
                     <h1 className={styles.h1}>{dict.h1}</h1>
                     <p className={styles.intro}>{dict.intro}</p>
+                    {params.market === 'co' && (
+                        <p className={styles.introLink}>
+                            <a href="/co/tasas-credito-hipotecario">Consulta las tasas hipotecarias por banco de este mes</a>
+                        </p>
+                    )}
                 </Simulator>
                 <section className={styles.faq}>
                     <h2>{dict.faqTitle}</h2>

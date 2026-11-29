@@ -49,17 +49,36 @@ const BalanceChart: React.FC<Props> = ({ comparison, market, dict }) => {
                     tick={{ fontSize: 12 }}
                 />
                 <YAxis tickFormatter={compact} tick={{ fontSize: 12 }} width={80} />
-                <Tooltip
-                    formatter={(v: number) => money(v)}
-                    labelFormatter={(m: number) => `${dict.results.month} ${m}`}
-                />
+                <Tooltip formatter={(v: number) => money(v)} labelFormatter={(m: number) => `${dict.results.month} ${m}`} />
                 <Legend verticalAlign="top" wrapperStyle={{ paddingBottom: 12, fontSize: 13 }} />
-                <Line type="monotone" dataKey="base" name={dict.results.noExtras} stroke={SERIES_COLORS.base} strokeWidth={2} dot={false} strokeDasharray="5 4" />
+                <Line
+                    type="monotone"
+                    dataKey="base"
+                    name={dict.results.noExtras}
+                    stroke={SERIES_COLORS.base}
+                    strokeWidth={2}
+                    dot={false}
+                    strokeDasharray="5 4"
+                />
                 {comparison.hasExtras && (
-                    <Line type="monotone" dataKey="reducePayment" name={dict.results.reducePayment} stroke={SERIES_COLORS.reducePayment} strokeWidth={2} dot={false} />
+                    <Line
+                        type="monotone"
+                        dataKey="reducePayment"
+                        name={dict.results.reducePayment}
+                        stroke={SERIES_COLORS.reducePayment}
+                        strokeWidth={2}
+                        dot={false}
+                    />
                 )}
                 {comparison.hasExtras && (
-                    <Line type="monotone" dataKey="reduceTerm" name={dict.results.reduceTerm} stroke={SERIES_COLORS.reduceTerm} strokeWidth={2.5} dot={false} />
+                    <Line
+                        type="monotone"
+                        dataKey="reduceTerm"
+                        name={dict.results.reduceTerm}
+                        stroke={SERIES_COLORS.reduceTerm}
+                        strokeWidth={2.5}
+                        dot={false}
+                    />
                 )}
             </LineChart>
         </ResponsiveContainer>
