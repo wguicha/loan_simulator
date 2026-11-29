@@ -24,23 +24,25 @@ export default function Home() {
         <>
             <SiteHeader slogan="Dare to be financially different" marketLabel="Country" />
             <main className={styles.main}>
-                <h1 className={styles.h1}>Mortgage extra payment calculator</h1>
-                <p className={styles.intro}>
-                    See how many years and how much interest you save by paying extra on your mortgage. Choose your country:
-                </p>
-                <div className={styles.chooser}>
-                    {MARKET_IDS.map((id) => {
-                        const dict = getDictionary(id);
-                        return (
-                            <Link key={id} href={`/${id}`} hrefLang={MARKETS[id].locale} className={styles.chooserCard}>
-                                <strong>
-                                    <Image src={MARKETS[id].flag} alt="" width={22} height={15} />
-                                    {MARKETS[id].name}
-                                </strong>
-                                <span>{dict.h1}</span>
-                            </Link>
-                        );
-                    })}
+                <div className={styles.chooserBand}>
+                    <h1 className={styles.h1}>Mortgage extra payment calculator</h1>
+                    <p className={styles.intro}>
+                        See how many years and how much interest you save by paying extra on your mortgage. Choose your country:
+                    </p>
+                    <div className={styles.chooser}>
+                        {MARKET_IDS.map((id) => {
+                            const dict = getDictionary(id);
+                            return (
+                                <Link key={id} href={`/${id}`} hrefLang={MARKETS[id].locale} className={styles.chooserCard}>
+                                    <strong>
+                                        <Image src={MARKETS[id].flag} alt="" width={22} height={15} />
+                                        {MARKETS[id].name}
+                                    </strong>
+                                    <span>{dict.h1}</span>
+                                </Link>
+                            );
+                        })}
+                    </div>
                 </div>
             </main>
             <SiteFooter contact="Contact" phone="Phone" />

@@ -35,8 +35,12 @@ export interface Dictionary {
         totalInterest: string;
         interestSaved: string;
         timeSaved: string;
-        headline: string;
         tip: string;
+        heroLine: string;
+        heroFinish: string;
+        freedYears: string;
+        paidYears: string;
+        heroEmpty: string;
         chartTitle: string;
         balance: string;
         month: string;

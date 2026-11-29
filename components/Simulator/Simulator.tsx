@@ -7,17 +7,20 @@ import type { Dictionary } from '@/lib/i18n/types';
 import NumberField from './NumberField';
 import BalanceChart, { SERIES_COLORS } from './BalanceChart';
 import ScheduleTable from './ScheduleTable';
+import YearStrip from './YearStrip';
 import { currencyFormatter, formatDuration } from './format';
 import styles from './Simulator.module.css';
 
 interface Props {
     marketId: MarketId;
     dict: Dictionary;
+    /** Título e introducción, renderizados en servidor, que encabezan la banda superior. */
+    children?: React.ReactNode;
 }
 
 const MAX_MONTHS = 600;
 
-const Simulator: React.FC<Props> = ({ marketId, dict }) => {
+const Simulator: React.FC<Props> = ({ marketId, dict, children }) => {
     const market = MARKETS[marketId];
     const f = dict.form;
     const r = dict.results;
@@ -67,129 +70,215 @@ const Simulator: React.FC<Props> = ({ marketId, dict }) => {
           ] as const)
         : [];
 
-    const headline =
-        comparison && comparison.hasExtras
-            ? r.headline
-                  .replace('{time}', dur(comparison.base.months - comparison.reduceTerm.months))
-                  .replace('{amount}', moneyRound(comparison.base.totalInterest - comparison.reduceTerm.totalInterest))
-            : null;
+    const startYear = new Date().getFullYear();
+    const saved = comparison && comparison.hasExtras ? comparison.base.months - comparison.reduceTerm.months : 0;
+    const fill = (text: string, values: Record<string, string>) =>
+        Object.entries(values).reduce((t, [k, v]) => t.replace(`{${k}}`, v), text);
 
     return (
         <div className={styles.simulator}>
-            <section className={`${styles.card} ${styles.form}`} aria-label={f.extrasTitle}>
-                <NumberField id="amount" label={f.amount} value={amount} onChange={setAmount} market={market} currency />
-                <NumberField id="rate" label={f.rate} value={rate} onChange={setRate} market={market} decimals={3} suffix=" %">
-                    <select className={styles.select} value={rateKind} onChange={(e) => setRateKind(e.target.value as RateKind)} aria-label={f.rate}>
-                        {market.rateKinds.map((k) => (
-                            <option key={k.kind} value={k.kind}>
-                                {k.label}
-                            </option>
-                        ))}
-                    </select>
-                </NumberField>
-                <NumberField id="term" label={f.term} value={term} onChange={setTerm} market={market}>
-                    <select className={styles.select} value={termUnit} onChange={(e) => setTermUnit(e.target.value as 'years' | 'months')} aria-label={f.term}>
-                        <option value="years">{f.years}</option>
-                        <option value="months">{f.months}</option>
-                    </select>
-                </NumberField>
+            <div className={styles.band}>
+                {children}
+                <div className={styles.bandGrid}>
+                    <section className={`${styles.card} ${styles.form}`} aria-label={f.extrasTitle}>
+                        <NumberField id="amount" label={f.amount} value={amount} onChange={setAmount} market={market} currency />
+                        <NumberField id="rate" label={f.rate} value={rate} onChange={setRate} market={market} decimals={3} suffix=" %">
+                            <select
+                                className={styles.select}
+                                value={rateKind}
+                                onChange={(e) => setRateKind(e.target.value as RateKind)}
+                                aria-label={f.rate}
+                            >
+                                {market.rateKinds.map((k) => (
+                                    <option key={k.kind} value={k.kind}>
+                                        {k.label}
+                                    </option>
+                                ))}
+                            </select>
+                        </NumberField>
+                        <NumberField id="term" label={f.term} value={term} onChange={setTerm} market={market}>
+                            <select
+                                className={styles.select}
+                                value={termUnit}
+                                onChange={(e) => setTermUnit(e.target.value as 'years' | 'months')}
+                                aria-label={f.term}
+                            >
+                                <option value="years">{f.years}</option>
+                                <option value="months">{f.months}</option>
+                            </select>
+                        </NumberField>
 
-                <h2 className={styles.h3}>{f.extrasTitle}</h2>
-                <p className={styles.hint}>{f.extrasHint}</p>
-                <NumberField id="monthlyAmount" label={f.monthlyAmount} value={monthlyAmount} onChange={setMonthlyAmount} market={market} currency />
-                <NumberField id="percent" label={f.percentOfPayment} value={percent} onChange={setPercent} market={market} decimals={2} suffix=" %" />
-                <NumberField id="periodicAmount" label={f.periodicAmount} value={periodicAmount} onChange={setPeriodicAmount} market={market} currency>
-                    <select className={styles.select} value={periodicEvery} onChange={(e) => setPeriodicEvery(Number(e.target.value) as 6 | 12)} aria-label={f.periodicEvery}>
-                        <option value={6}>{f.every6}</option>
-                        <option value={12}>{f.every12}</option>
-                    </select>
-                </NumberField>
-                <div className={styles.pair}>
-                    <NumberField id="lumpAmount" label={f.lumpAmount} value={lumpAmount} onChange={setLumpAmount} market={market} currency />
-                    <NumberField id="lumpMonth" label={f.lumpMonth} value={lumpMonth} onChange={setLumpMonth} market={market} />
-                </div>
-            </section>
-
-            <div className={styles.output}>
-                <section className={styles.card} aria-live="polite">
-                    <h2 className={styles.h2}>{r.title}</h2>
-                    {!comparison && <p className={styles.hint}>{r.empty}</p>}
-                    {headline && <p className={styles.headline}>{headline}</p>}
-                    {comparison && (
-                        <div className={styles.tableWrap}>
-                            <table className={styles.compare}>
-                                <thead>
-                                    <tr>
-                                        <th />
-                                        {scenarios.map((s) => (
-                                            <th key={s.key}>
-                                                <span className={styles.swatch} style={{ background: s.color }} />
-                                                {s.label}
-                                            </th>
-                                        ))}
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <th scope="row">{r.term}</th>
-                                        {scenarios.map((s) => (
-                                            <td key={s.key}>{dur(s.res.months)}</td>
-                                        ))}
-                                    </tr>
-                                    <tr>
-                                        <th scope="row">{r.initialPayment}</th>
-                                        {scenarios.map((s) => (
-                                            <td key={s.key}>{money(s.res.initialPayment)}</td>
-                                        ))}
-                                    </tr>
-                                    <tr>
-                                        <th scope="row">{r.finalPayment}</th>
-                                        {scenarios.map((s) => (
-                                            <td key={s.key}>{money(s.res.finalPayment)}</td>
-                                        ))}
-                                    </tr>
-                                    <tr>
-                                        <th scope="row">{r.totalInterest}</th>
-                                        {scenarios.map((s) => (
-                                            <td key={s.key}>{moneyRound(s.res.totalInterest)}</td>
-                                        ))}
-                                    </tr>
-                                    {comparison.hasExtras && (
-                                        <tr className={styles.savingsRow}>
-                                            <th scope="row">{r.interestSaved}</th>
-                                            {scenarios.map((s) => (
-                                                <td key={s.key}>
-                                                    {s.key === 'base' ? '—' : moneyRound(comparison.base.totalInterest - s.res.totalInterest)}
-                                                </td>
-                                            ))}
-                                        </tr>
-                                    )}
-                                    {comparison.hasExtras && (
-                                        <tr className={styles.savingsRow}>
-                                            <th scope="row">{r.timeSaved}</th>
-                                            {scenarios.map((s) => (
-                                                <td key={s.key}>
-                                                    {s.key === 'base' || s.res.months === comparison.base.months
-                                                        ? '—'
-                                                        : dur(comparison.base.months - s.res.months)}
-                                                </td>
-                                            ))}
-                                        </tr>
-                                    )}
-                                </tbody>
-                            </table>
+                        <h2 className={styles.h3}>{f.extrasTitle}</h2>
+                        <p className={styles.hint}>{f.extrasHint}</p>
+                        <NumberField
+                            id="monthlyAmount"
+                            label={f.monthlyAmount}
+                            value={monthlyAmount}
+                            onChange={setMonthlyAmount}
+                            market={market}
+                            currency
+                        />
+                        <NumberField
+                            id="percent"
+                            label={f.percentOfPayment}
+                            value={percent}
+                            onChange={setPercent}
+                            market={market}
+                            decimals={2}
+                            suffix=" %"
+                        />
+                        <NumberField
+                            id="periodicAmount"
+                            label={f.periodicAmount}
+                            value={periodicAmount}
+                            onChange={setPeriodicAmount}
+                            market={market}
+                            currency
+                        >
+                            <select
+                                className={styles.select}
+                                value={periodicEvery}
+                                onChange={(e) => setPeriodicEvery(Number(e.target.value) as 6 | 12)}
+                                aria-label={f.periodicEvery}
+                            >
+                                <option value={6}>{f.every6}</option>
+                                <option value={12}>{f.every12}</option>
+                            </select>
+                        </NumberField>
+                        <div className={styles.pair}>
+                            <NumberField
+                                id="lumpAmount"
+                                label={f.lumpAmount}
+                                value={lumpAmount}
+                                onChange={setLumpAmount}
+                                market={market}
+                                currency
+                            />
+                            <NumberField id="lumpMonth" label={f.lumpMonth} value={lumpMonth} onChange={setLumpMonth} market={market} />
                         </div>
-                    )}
-                    {comparison?.hasExtras && <p className={styles.tip}>{r.tip}</p>}
-                </section>
-
-                {comparison && (
-                    <section className={styles.card}>
-                        <h2 className={styles.h2}>{r.chartTitle}</h2>
-                        <BalanceChart comparison={comparison} market={market} dict={dict} />
                     </section>
-                )}
+                    <div className={styles.heroResult} aria-live="polite">
+                        {!comparison && <p className={styles.heroEmpty}>{r.empty}</p>}
+                        {comparison && saved > 0 && (
+                            <>
+                                <p className={styles.heroBig}>{dur(saved)}</p>
+                                <p className={styles.heroLine}>
+                                    {fill(r.heroLine, {
+                                        amount: moneyRound(comparison.base.totalInterest - comparison.reduceTerm.totalInterest),
+                                    })}
+                                </p>
+                                <YearStrip
+                                    baseMonths={comparison.base.months}
+                                    newMonths={comparison.reduceTerm.months}
+                                    paidLabel={r.paidYears}
+                                    freedLabel={r.freedYears}
+                                />
+                                <p className={styles.heroFinish} suppressHydrationWarning>
+                                    {fill(r.heroFinish, {
+                                        year: String(startYear + Math.ceil(comparison.reduceTerm.months / 12)),
+                                        baseYear: String(startYear + Math.ceil(comparison.base.months / 12)),
+                                    })}
+                                </p>
+                            </>
+                        )}
+                        {comparison && saved === 0 && (
+                            <>
+                                <p className={styles.heroBig}>{dur(comparison.base.months)}</p>
+                                <p className={styles.heroLine}>{r.heroEmpty}</p>
+                                <YearStrip
+                                    baseMonths={comparison.base.months}
+                                    newMonths={comparison.base.months}
+                                    paidLabel={r.paidYears}
+                                    freedLabel={r.freedYears}
+                                />
+                            </>
+                        )}
+                    </div>
+                </div>
             </div>
+
+            {comparison && (
+                <div className={styles.output}>
+                    <section className={styles.card}>
+                        <h2 className={styles.h2}>{r.title}</h2>
+                        {comparison && (
+                            <div className={styles.tableWrap}>
+                                <table className={styles.compare}>
+                                    <thead>
+                                        <tr>
+                                            <th />
+                                            {scenarios.map((s) => (
+                                                <th key={s.key}>
+                                                    <span className={styles.swatch} style={{ background: s.color }} />
+                                                    {s.label}
+                                                </th>
+                                            ))}
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <th scope="row">{r.term}</th>
+                                            {scenarios.map((s) => (
+                                                <td key={s.key}>{dur(s.res.months)}</td>
+                                            ))}
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">{r.initialPayment}</th>
+                                            {scenarios.map((s) => (
+                                                <td key={s.key}>{money(s.res.initialPayment)}</td>
+                                            ))}
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">{r.finalPayment}</th>
+                                            {scenarios.map((s) => (
+                                                <td key={s.key}>{money(s.res.finalPayment)}</td>
+                                            ))}
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">{r.totalInterest}</th>
+                                            {scenarios.map((s) => (
+                                                <td key={s.key}>{moneyRound(s.res.totalInterest)}</td>
+                                            ))}
+                                        </tr>
+                                        {comparison.hasExtras && (
+                                            <tr className={styles.savingsRow}>
+                                                <th scope="row">{r.interestSaved}</th>
+                                                {scenarios.map((s) => (
+                                                    <td key={s.key}>
+                                                        {s.key === 'base'
+                                                            ? '—'
+                                                            : moneyRound(comparison.base.totalInterest - s.res.totalInterest)}
+                                                    </td>
+                                                ))}
+                                            </tr>
+                                        )}
+                                        {comparison.hasExtras && (
+                                            <tr className={styles.savingsRow}>
+                                                <th scope="row">{r.timeSaved}</th>
+                                                {scenarios.map((s) => (
+                                                    <td key={s.key}>
+                                                        {s.key === 'base' || s.res.months === comparison.base.months
+                                                            ? '—'
+                                                            : dur(comparison.base.months - s.res.months)}
+                                                    </td>
+                                                ))}
+                                            </tr>
+                                        )}
+                                    </tbody>
+                                </table>
+                            </div>
+                        )}
+                        {comparison?.hasExtras && <p className={styles.tip}>{r.tip}</p>}
+                    </section>
+
+                    {comparison && (
+                        <section className={`${styles.card} ${styles.chartCard}`}>
+                            <h2 className={styles.h2}>{r.chartTitle}</h2>
+                            <BalanceChart comparison={comparison} market={market} dict={dict} />
+                        </section>
+                    )}
+                </div>
+            )}
 
             {comparison && (
                 <div className={styles.full}>

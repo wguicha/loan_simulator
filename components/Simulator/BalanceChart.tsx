@@ -7,7 +7,7 @@ import type { MarketConfig } from '@/lib/markets';
 import type { Dictionary } from '@/lib/i18n/types';
 import { compactFormatter, currencyFormatter } from './format';
 
-export const SERIES_COLORS = { base: '#8a94a6', reduceTerm: '#1f7a4d', reducePayment: '#c2410c' };
+export const SERIES_COLORS = { base: '#9aa3b5', reduceTerm: '#2a45e8', reducePayment: '#ff7a3d' };
 
 interface Props {
     comparison: Comparison;
@@ -38,7 +38,7 @@ const BalanceChart: React.FC<Props> = ({ comparison, market, dict }) => {
     return (
         <ResponsiveContainer width="100%" height={300}>
             <LineChart data={data} margin={{ top: 8, right: 16, left: 8, bottom: 8 }}>
-                <CartesianGrid stroke="#e5e7eb" vertical={false} />
+                <CartesianGrid stroke="#eef0f6" vertical={false} />
                 <XAxis
                     dataKey="month"
                     type="number"
@@ -53,7 +53,7 @@ const BalanceChart: React.FC<Props> = ({ comparison, market, dict }) => {
                     formatter={(v: number) => money(v)}
                     labelFormatter={(m: number) => `${dict.results.month} ${m}`}
                 />
-                <Legend verticalAlign="top" height={32} />
+                <Legend verticalAlign="top" wrapperStyle={{ paddingBottom: 12, fontSize: 13 }} />
                 <Line type="monotone" dataKey="base" name={dict.results.noExtras} stroke={SERIES_COLORS.base} strokeWidth={2} dot={false} strokeDasharray="5 4" />
                 {comparison.hasExtras && (
                     <Line type="monotone" dataKey="reducePayment" name={dict.results.reducePayment} stroke={SERIES_COLORS.reducePayment} strokeWidth={2} dot={false} />

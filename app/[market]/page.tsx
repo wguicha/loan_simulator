@@ -63,16 +63,19 @@ export default function MarketPage({ params }: { params: { market: string } }) {
         <>
             <SiteHeader slogan={dict.slogan} current={params.market} marketLabel={dict.marketLabel} />
             <main className={styles.main}>
-                <h1 className={styles.h1}>{dict.h1}</h1>
-                <p className={styles.intro}>{dict.intro}</p>
-                <Simulator marketId={params.market} dict={dict} />
+                <Simulator marketId={params.market} dict={dict}>
+                    <h1 className={styles.h1}>{dict.h1}</h1>
+                    <p className={styles.intro}>{dict.intro}</p>
+                </Simulator>
                 <section className={styles.faq}>
                     <h2>{dict.faqTitle}</h2>
                     {dict.faq.map(({ q, a }) => (
-                        <div key={q}>
-                            <h3>{q}</h3>
+                        <details key={q}>
+                            <summary>
+                                <h3>{q}</h3>
+                            </summary>
                             <p>{a}</p>
-                        </div>
+                        </details>
                     ))}
                 </section>
             </main>
