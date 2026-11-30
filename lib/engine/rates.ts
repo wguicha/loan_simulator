@@ -26,3 +26,16 @@ export function fixedPayment(principal: number, monthlyRate: number, months: num
     if (monthlyRate === 0) return principal / months;
     return (principal * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -months));
 }
+
+/** Convierte una tasa (en %) de un tipo a otro, pasando por la tasa mensual. */
+export function convertRate(ratePercent: number, from: RateKind, to: RateKind): number {
+    const m = toMonthlyRate(ratePercent, from);
+    switch (to) {
+        case 'monthly':
+            return m * 100;
+        case 'nominalAnnual':
+            return m * 12 * 100;
+        case 'effectiveAnnual':
+            return (Math.pow(1 + m, 12) - 1) * 100;
+    }
+}

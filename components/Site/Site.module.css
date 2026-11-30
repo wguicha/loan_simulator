@@ -106,6 +106,51 @@
     text-underline-offset: 3px;
 }
 
+.guides {
+    margin-top: 56px;
+}
+
+.guides h2 {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+}
+
+.guides ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+}
+
+.guides a {
+    display: grid;
+    gap: 6px;
+    height: 100%;
+    padding: 18px;
+    background: #fff;
+    border-radius: 16px;
+    text-decoration: none;
+    color: var(--ink);
+    border: 1.5px solid transparent;
+}
+
+.guides a:hover {
+    border-color: var(--cobalt);
+}
+
+.guides strong {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    line-height: 1.25;
+}
+
+.guides span {
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
 .faq {
     margin-top: 56px;
     max-width: 68ch;

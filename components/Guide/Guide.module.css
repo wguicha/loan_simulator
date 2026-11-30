@@ -1,0 +1,242 @@
+.band {
+    background: var(--cobalt);
+    box-shadow: 0 0 0 100vmax var(--cobalt);
+    clip-path: inset(0 -100vmax);
+    margin-top: -1px;
+    padding: 20px 0 40px;
+    color: #fff;
+    margin-bottom: 32px;
+}
+
+.crumbs {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.75);
+    margin-bottom: 14px;
+}
+
+.crumbs a {
+    color: #fff;
+}
+
+.h1 {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 4vw, 3rem);
+    font-weight: 800;
+    font-variation-settings: 'opsz' 96;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    max-width: 22ch;
+    margin-bottom: 18px;
+}
+
+.lead {
+    max-width: 64ch;
+    font-size: 1.15rem;
+    line-height: 1.55;
+}
+
+.lead strong {
+    color: var(--sun);
+}
+
+.byline {
+    margin-top: 18px;
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.byline a {
+    color: #fff;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 40px;
+    align-items: start;
+}
+
+.article {
+    max-width: 70ch;
+    color: #1c2a4a;
+    line-height: 1.65;
+}
+
+.article h2 {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin: 36px 0 12px;
+    color: var(--ink);
+}
+
+.article h3 {
+    font-size: 1.05rem;
+    margin: 20px 0 6px;
+    color: var(--ink);
+}
+
+.article p {
+    margin-bottom: 14px;
+}
+
+.article ul,
+.article ol {
+    padding-left: 22px;
+    margin-bottom: 14px;
+    display: grid;
+    gap: 6px;
+}
+
+.article a {
+    color: var(--cobalt);
+    text-underline-offset: 2px;
+}
+
+.article table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 18px;
+    font-variant-numeric: tabular-nums;
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.article th,
+.article td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #eef0f6;
+    text-align: right;
+    font-size: 0.925rem;
+}
+
+.article th:first-child,
+.article td:first-child {
+    text-align: left;
+}
+
+.article thead th {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+    background: #fbfcfe;
+}
+
+.tableWrap {
+    overflow-x: auto;
+}
+
+.highlight td {
+    font-weight: 700;
+    color: var(--cobalt);
+}
+
+.callout {
+    background: #fff;
+    border-left: 4px solid var(--sun);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 10px 0 18px;
+}
+
+.formula {
+    background: var(--ink);
+    color: #fff;
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 1rem;
+    margin: 8px 0 18px;
+    overflow-x: auto;
+}
+
+.qa {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 6px;
+}
+
+.sources {
+    margin-top: 12px;
+}
+
+.sources ul {
+    font-size: 0.9rem;
+}
+
+.warning {
+    margin-top: 16px;
+    padding: 12px 14px;
+    background: #fff6dc;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #4a3b0c;
+}
+
+.author {
+    margin-top: 16px;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.aside {
+    position: sticky;
+    top: 24px;
+    display: grid;
+    gap: 12px;
+}
+
+.cta {
+    display: block;
+    background: var(--sun);
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 14px;
+    padding: 16px 18px;
+    line-height: 1.3;
+}
+
+.cta:hover {
+    background: #ffd666;
+}
+
+.asideLink {
+    display: block;
+    background: #fff;
+    color: var(--cobalt);
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 14px;
+    padding: 14px 18px;
+}
+
+.asideTitle {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    margin-top: 10px;
+}
+
+.related {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+}
+
+.related a {
+    color: var(--ink);
+    font-size: 0.925rem;
+    text-underline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+    .layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .aside {
+        position: static;
+    }
+}

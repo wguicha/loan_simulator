@@ -9,6 +9,7 @@ import BalanceChart, { SERIES_COLORS } from './BalanceChart';
 import ScheduleTable from './ScheduleTable';
 import YearStrip from './YearStrip';
 import { currencyFormatter, formatDuration } from './format';
+import { parseSimulatorParams } from '@/lib/simulator-link';
 import styles from './Simulator.module.css';
 
 interface Props {
@@ -38,24 +39,26 @@ const Simulator: React.FC<Props> = ({ marketId, dict, children }) => {
     const [lumpMonth, setLumpMonth] = useState<number | undefined>(12);
     const [feePercent, setFeePercent] = useState<number | undefined>(market.prepaymentFee?.defaultPercent);
 
-    // Enlaces compartibles: ?tasa=13.5&monto=200000000&plazo=20 (plazo en años). La tasa se toma como efectiva anual.
+    // Enlaces compartibles (ver lib/simulator-link.ts). La tasa se toma como efectiva anual y el plazo en años.
     useEffect(() => {
-        const sp = new URLSearchParams(window.location.search);
-        const num = (k: string) => {
-            const v = Number(sp.get(k));
-            return sp.has(k) && Number.isFinite(v) && v > 0 ? v : undefined;
-        };
-        const tasa = num('tasa');
-        if (tasa !== undefined && tasa < 100) {
-            setRate(tasa);
+        const { params: q, hasExtras } = parseSimulatorParams(window.location.search);
+        if (q.tasa !== undefined) {
+            setRate(q.tasa);
             if (market.rateKinds.some((k) => k.kind === 'effectiveAnnual')) setRateKind('effectiveAnnual');
         }
-        const monto = num('monto');
-        if (monto !== undefined) setAmount(monto);
-        const plazo = num('plazo');
-        if (plazo !== undefined && plazo <= 50) {
-            setTerm(plazo);
+        if (q.monto !== undefined) setAmount(q.monto);
+        if (q.plazo !== undefined) {
+            setTerm(q.plazo);
             setTermUnit('years');
+        }
+        if (hasExtras) {
+            // El enlace define los abonos: los que no trae quedan vacíos en lugar del ejemplo.
+            setMonthlyAmount(q.mensual || undefined);
+            setPercent(q.pct || undefined);
+            setPeriodicAmount(q.periodico || undefined);
+            if (q.cada) setPeriodicEvery(q.cada);
+            setLumpAmount(q.unico || undefined);
+            if (q.mes) setLumpMonth(q.mes);
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
