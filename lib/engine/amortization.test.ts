@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { amortize, compareStrategies, extraForMonth, prepaymentFeeCost } from './amortization';
-import { fixedPayment, toMonthlyRate } from './rates';
+import { convertRate, fixedPayment, toMonthlyRate } from './rates';
 
 /** Copia del algoritmo anterior (hooks/useLoanCalculator.ts) para la prueba de regresión. */
 function legacy(amount: number, r: number, n: number, pct: number) {
@@ -144,5 +144,14 @@ describe('prepaymentFeeCost', () => {
     it('sin abonos o sin comisión no cuesta nada', () => {
         expect(prepaymentFeeCost(0, 2)).toBe(0);
         expect(prepaymentFeeCost(1000, 0)).toBe(0);
+    });
+});
+
+describe('convertRate', () => {
+    it('EA → MV → NMV y de vuelta', () => {
+        expect(convertRate(15.39, 'effectiveAnnual', 'monthly')).toBeCloseTo(1.2, 4);
+        expect(convertRate(15.39, 'effectiveAnnual', 'nominalAnnual')).toBeCloseTo(14.4005, 3);
+        expect(convertRate(1.2, 'monthly', 'effectiveAnnual')).toBeCloseTo(15.3895, 3);
+        expect(convertRate(convertRate(12, 'nominalAnnual', 'effectiveAnnual'), 'effectiveAnnual', 'nominalAnnual')).toBeCloseTo(12, 10);
     });
 });

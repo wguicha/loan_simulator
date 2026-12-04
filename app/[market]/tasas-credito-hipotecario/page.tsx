@@ -8,6 +8,7 @@ import { getDictionary, SITE_URL } from '@/lib/markets';
 import type { CoRatesFile, MonthData } from '@/lib/co-rates/aggregate';
 import { MIN_LOANS } from '@/lib/co-rates/aggregate';
 import ratesJson from '@/data/co-rates.json';
+import { CO_GUIDES } from '@/lib/guides/co';
 import site from '@/components/Site/Site.module.css';
 import styles from '@/components/Rates/Rates.module.css';
 
@@ -157,6 +158,17 @@ export default function RatesPage({ params }: { params: { market: string } }) {
                                 el plazo y el monto, y las condiciones de cada entidad pueden cambiar. Confirma con la entidad antes de
                                 decidir.
                             </p>
+                        </section>
+
+                        <section className={styles.card}>
+                            <h2 className={styles.h2}>Guías para pagar menos intereses</h2>
+                            <ul className={styles.method}>
+                                {CO_GUIDES.map((g) => (
+                                    <li key={g.slug}>
+                                        <a href={`/co/${g.slug}`}>{g.title}</a>
+                                    </li>
+                                ))}
+                            </ul>
                         </section>
                     </div>
                 )}
