@@ -104,7 +104,7 @@ export default function RatesTable({ current, previous, monthLabel }: Props) {
                                         <td>{millions(e.amount)}</td>
                                         <td>{e.loans.toLocaleString('es-CO')}</td>
                                         <td>
-                                            <a className={styles.simLink} href={`/co?tasa=${e.rate}`}>
+                                            <a className={styles.simLink} rel="nofollow" href={`/co?tasa=${e.rate}`}>
                                                 Simular
                                             </a>
                                         </td>
@@ -129,7 +129,7 @@ export default function RatesTable({ current, previous, monthLabel }: Props) {
                                 <td>{millions(data.amount)}</td>
                                 <td>{data.loans.toLocaleString('es-CO')}</td>
                                 <td>
-                                    <a className={styles.simLink} href={`/co?tasa=${data.weightedRate}`}>
+                                    <a className={styles.simLink} rel="nofollow" href={`/co?tasa=${data.weightedRate}`}>
                                         Simular
                                     </a>
                                 </td>
