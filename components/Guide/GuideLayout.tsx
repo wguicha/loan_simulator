@@ -116,7 +116,8 @@ export default function GuideLayout({ slug, lead, children, faq = [], sources, h
 
                     <aside className={styles.aside}>
                         {cta && (
-                            <a className={styles.cta} href={cta.href}>
+                            // Los enlaces al simulador con parámetros no se siguen: su canonical es la página del simulador.
+                            <a className={styles.cta} href={cta.href} rel={cta.href.includes('?') ? 'nofollow' : undefined}>
                                 {cta.label}
                             </a>
                         )}
