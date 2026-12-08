@@ -7,8 +7,8 @@
     ],
     "url": "https://www.datos.gov.co/d/qzsc-9esp"
   },
-  "generatedAt": "2026-11-29T13:37:45.677Z",
-  "lastCutoff": "2026-11-20",
+  "generatedAt": "2026-12-08T03:29:06.291Z",
+  "lastCutoff": "2026-11-27",
   "months": [
     {
       "month": "2025-10",
@@ -1833,7 +1833,7 @@
             "loans": 234
           },
           {
-            "entity": "Lambda Bank",
+            "entity": "Banco Davibank",
             "rate": 15.12,
             "amount": 53440109892,
             "loans": 225
@@ -1936,7 +1936,7 @@
             "loans": 1661
           },
           {
-            "entity": "Lambda Bank",
+            "entity": "Banco Davibank",
             "rate": 14.78,
             "amount": 12654966810,
             "loans": 120
@@ -2012,7 +2012,7 @@
             "loans": 302
           },
           {
-            "entity": "Lambda Bank",
+            "entity": "Banco Davibank",
             "rate": 15.33,
             "amount": 35359788651,
             "loans": 165
@@ -2109,7 +2109,7 @@
             "loans": 1155
           },
           {
-            "entity": "Lambda Bank",
+            "entity": "Banco Davibank",
             "rate": 14.76,
             "amount": 9814506012,
             "loans": 83
