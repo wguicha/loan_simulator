@@ -20,4 +20,10 @@ describe('simulator links', () => {
         expect(parseSimulatorParams('tasa=12').hasExtras).toBe(false);
         expect(simulatorHref('pt', {})).toBe('/pt');
     });
+
+    it('lee la comisión de amortización y la acota a 0–5 %', () => {
+        expect(parseSimulatorParams('comissao=0').params).toEqual({ comissao: 0 });
+        expect(parseSimulatorParams('comissao=9').params).toEqual({});
+        expect(simulatorHref('pt', { unico: 10000, mes: 1, comissao: 0 })).toBe('/pt?unico=10000&mes=1&comissao=0');
+    });
 });

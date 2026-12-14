@@ -12,9 +12,11 @@ export interface SimulatorParams {
     cada?: 6 | 12;
     unico?: number;
     mes?: number;
+    /** Comisión de amortización anticipada en % (solo mercados con comisión). */
+    comissao?: number;
 }
 
-const KEYS: (keyof SimulatorParams)[] = ['tasa', 'monto', 'plazo', 'mensual', 'pct', 'periodico', 'cada', 'unico', 'mes'];
+const KEYS: (keyof SimulatorParams)[] = ['tasa', 'monto', 'plazo', 'mensual', 'pct', 'periodico', 'cada', 'unico', 'mes', 'comissao'];
 const EXTRA_KEYS: (keyof SimulatorParams)[] = ['mensual', 'pct', 'periodico', 'unico'];
 
 export function simulatorHref(market: string, params: SimulatorParams): string {
@@ -49,6 +51,7 @@ export function parseSimulatorParams(search: string): { params: SimulatorParams;
     params.cada = cada === 6 || cada === 12 ? cada : undefined;
     params.unico = num('unico', 0, 1e13);
     params.mes = num('mes', 1, 600);
+    params.comissao = num('comissao', 0, 5);
     for (const k of KEYS) if (params[k] === undefined) delete params[k];
     return { params, hasExtras: EXTRA_KEYS.some((k) => params[k] !== undefined) };
 }

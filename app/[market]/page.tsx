@@ -5,7 +5,7 @@ import SiteHeader from '@/components/Site/SiteHeader';
 import SiteFooter from '@/components/Site/SiteFooter';
 import { getDictionary, hreflangAlternates, isMarketId, MARKET_IDS, MARKETS, SITE_URL } from '@/lib/markets';
 import styles from '@/components/Site/Site.module.css';
-import { CO_GUIDES } from '@/lib/guides/co';
+import { GUIDE_UI, guidesFor, type GuideMarket } from '@/lib/guides/registry';
 
 export const dynamicParams = false;
 
@@ -73,13 +73,13 @@ export default function MarketPage({ params }: { params: { market: string } }) {
                         </p>
                     )}
                 </Simulator>
-                {params.market === 'co' && (
+                {guidesFor(params.market).length > 0 && (
                     <section className={styles.guides}>
-                        <h2>Guías</h2>
+                        <h2>{GUIDE_UI[params.market as GuideMarket].guides}</h2>
                         <ul>
-                            {CO_GUIDES.map((g) => (
+                            {guidesFor(params.market).map((g) => (
                                 <li key={g.slug}>
-                                    <a href={`/co/${g.slug}`}>
+                                    <a href={`/${params.market}/${g.slug}`}>
                                         <strong>{g.title}</strong>
                                         <span>{g.description}</span>
                                     </a>
