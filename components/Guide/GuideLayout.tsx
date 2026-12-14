@@ -2,8 +2,9 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import SiteHeader from '@/components/Site/SiteHeader';
 import SiteFooter from '@/components/Site/SiteFooter';
-import { getDictionary, SITE_URL } from '@/lib/markets';
-import { AUTHOR, CO_GUIDES, dateLabel, guideBySlug } from '@/lib/guides/co';
+import { getDictionary, MARKETS, SITE_URL } from '@/lib/markets';
+import { AUTHOR } from '@/lib/guides/co';
+import { findGuide, GUIDE_UI, guideDateLabel, guidesFor, type GuideMarket } from '@/lib/guides/registry';
 import site from '@/components/Site/Site.module.css';
 import styles from './Guide.module.css';
 
@@ -13,6 +14,8 @@ export interface Source {
 }
 
 interface Props {
+    /** Mercado de la guía; define idioma, rutas y guías relacionadas. */
+    market?: GuideMarket;
     slug: string;
     /** Primer párrafo: la respuesta directa, con cifras. */
     lead: ReactNode;
@@ -24,11 +27,13 @@ interface Props {
     cta?: { href: string; label: string };
 }
 
-export default function GuideLayout({ slug, lead, children, faq = [], sources, howTo, cta }: Props) {
-    const dict = getDictionary('co');
-    const meta = guideBySlug(slug);
-    const url = `${SITE_URL}/co/${slug}`;
-    const related = CO_GUIDES.filter((g) => g.slug !== slug);
+export default function GuideLayout({ market = 'co', slug, lead, children, faq = [], sources, howTo, cta }: Props) {
+    const dict = getDictionary(market);
+    const ui = GUIDE_UI[market];
+    const lang = MARKETS[market].locale;
+    const meta = findGuide(market, slug)!;
+    const url = `${SITE_URL}/${market}/${slug}`;
+    const related = guidesFor(market).filter((g) => g.slug !== slug);
 
     const jsonLd: object[] = [
         {
@@ -36,10 +41,10 @@ export default function GuideLayout({ slug, lead, children, faq = [], sources, h
             '@type': 'Article',
             headline: meta.title,
             description: meta.description,
-            inLanguage: 'es-CO',
+            inLanguage: lang,
             url,
             dateModified: meta.updated,
-            author: { '@type': 'Person', name: AUTHOR.name, url: AUTHOR.url, description: AUTHOR.bio },
+            author: { '@type': 'Person', name: AUTHOR.name, url: AUTHOR.url, description: ui.authorBio },
             publisher: { '@type': 'Organization', name: 'loanprojections.com', url: SITE_URL },
         },
     ];
@@ -54,26 +59,26 @@ export default function GuideLayout({ slug, lead, children, faq = [], sources, h
             '@context': 'https://schema.org',
             '@type': 'HowTo',
             name: meta.title,
-            inLanguage: 'es-CO',
+            inLanguage: lang,
             step: howTo.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.name, text: s.text })),
         });
 
     return (
         <>
-            <SiteHeader slogan={dict.slogan} current="co" marketLabel={dict.marketLabel} />
+            <SiteHeader slogan={dict.slogan} current={market} marketLabel={dict.marketLabel} />
             <main className={site.main}>
                 <div className={styles.band}>
-                    <nav className={styles.crumbs} aria-label="Ruta">
-                        <Link href="/co">Simulador</Link> / <span>Guías</span>
+                    <nav className={styles.crumbs} aria-label={ui.crumbsLabel}>
+                        <Link href={`/${market}`}>{ui.simulator}</Link> / <span>{ui.guides}</span>
                     </nav>
                     <h1 className={styles.h1}>{meta.title}</h1>
                     <div className={styles.lead}>{lead}</div>
                     <p className={styles.byline}>
-                        Por{' '}
+                        {ui.by}{' '}
                         <a href={AUTHOR.url} target="_blank" rel="noopener noreferrer author">
                             {AUTHOR.name}
                         </a>
-                        . Actualizado el {dateLabel(meta.updated)}.
+                        . {ui.updated} {guideDateLabel(market, meta.updated)}.
                     </p>
                 </div>
 
@@ -83,7 +88,7 @@ export default function GuideLayout({ slug, lead, children, faq = [], sources, h
 
                         {faq.length > 0 && (
                             <section>
-                                <h2>Preguntas frecuentes</h2>
+                                <h2>{ui.faq}</h2>
                                 {faq.map(({ q, a }) => (
                                     <div key={q} className={styles.qa}>
                                         <h3>{q}</h3>
@@ -94,7 +99,7 @@ export default function GuideLayout({ slug, lead, children, faq = [], sources, h
                         )}
 
                         <section className={styles.sources}>
-                            <h2>Fuentes</h2>
+                            <h2>{ui.sources}</h2>
                             <ul>
                                 {sources.map((s) => (
                                     <li key={s.url}>
@@ -104,12 +109,9 @@ export default function GuideLayout({ slug, lead, children, faq = [], sources, h
                                     </li>
                                 ))}
                             </ul>
-                            <p className={styles.warning}>
-                                Esta guía es informativa y no es asesoría financiera ni legal. Las normas y las condiciones de cada entidad
-                                pueden cambiar: confirma con tu banco las condiciones vigentes de tu crédito antes de decidir.
-                            </p>
+                            <p className={styles.warning}>{ui.warning}</p>
                             <p className={styles.author}>
-                                <strong>{AUTHOR.name}</strong>. {AUTHOR.bio}
+                                <strong>{AUTHOR.name}</strong>. {ui.authorBio}
                             </p>
                         </section>
                     </article>
@@ -121,14 +123,16 @@ export default function GuideLayout({ slug, lead, children, faq = [], sources, h
                                 {cta.label}
                             </a>
                         )}
-                        <a className={styles.asideLink} href="/co/tasas-credito-hipotecario">
-                            Tasas hipotecarias por banco este mes
-                        </a>
-                        <h2 className={styles.asideTitle}>Otras guías</h2>
+                        {market === 'co' && (
+                            <a className={styles.asideLink} href="/co/tasas-credito-hipotecario">
+                                Tasas hipotecarias por banco este mes
+                            </a>
+                        )}
+                        {related.length > 0 && <h2 className={styles.asideTitle}>{ui.otherGuides}</h2>}
                         <ul className={styles.related}>
                             {related.map((g) => (
                                 <li key={g.slug}>
-                                    <Link href={`/co/${g.slug}`}>{g.title}</Link>
+                                    <Link href={`/${market}/${g.slug}`}>{g.title}</Link>
                                 </li>
                             ))}
                         </ul>

@@ -42,6 +42,7 @@ const Simulator: React.FC<Props> = ({ marketId, dict, children }) => {
     // Enlaces compartibles (ver lib/simulator-link.ts). La tasa se toma como efectiva anual y el plazo en años.
     useEffect(() => {
         const { params: q, hasExtras } = parseSimulatorParams(window.location.search);
+        if (q.comissao !== undefined && market.prepaymentFee) setFeePercent(q.comissao);
         if (q.tasa !== undefined) {
             setRate(q.tasa);
             if (market.rateKinds.some((k) => k.kind === 'effectiveAnnual')) setRateKind('effectiveAnnual');
