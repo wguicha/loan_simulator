@@ -139,3 +139,35 @@ export function buildMonths(rows: ApiRow[], lastCutoff: string, keepMonths = 13)
         return data;
     });
 }
+
+/** Meses YYYY-MM desde `from` (incluido) hasta `to` (excluido); ambos como YYYY-MM o YYYY-MM-DD. */
+export function monthRange(from: string, to: string): string[] {
+    const out: string[] = [];
+    let [y, m] = from.slice(0, 7).split('-').map(Number);
+    const end = to.slice(0, 7);
+    for (;;) {
+        const key = `${y}-${String(m).padStart(2, '0')}`;
+        if (key >= end) return out;
+        out.push(key);
+        m += 1;
+        if (m > 12) {
+            m = 1;
+            y += 1;
+        }
+    }
+}
+
+/**
+ * Une los meses recién calculados con los que ya estaban guardados.
+ * Los recién calculados tienen prioridad; de los guardados solo se usan los que aparecen en `reuse`.
+ */
+export function mergeMonths(fresh: MonthData[], saved: MonthData[], reuse: string[], keepMonths = 13): MonthData[] {
+    const allowed = new Set(reuse);
+    const byMonth = new Map<string, MonthData>();
+    for (const m of saved) if (allowed.has(m.month)) byMonth.set(m.month, m);
+    for (const m of fresh) byMonth.set(m.month, m);
+    return Array.from(byMonth.keys())
+        .sort()
+        .slice(-keepMonths)
+        .map((k) => byMonth.get(k)!);
+}

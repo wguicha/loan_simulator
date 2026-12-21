@@ -5,7 +5,7 @@
  * Uso: node scripts/update-co-rates.ts
  */
 import { writeFileSync, readFileSync, existsSync } from 'node:fs';
-import { buildMonths, mergeSources, PRODUCTS, type ApiRow, type CoRatesFile } from '../lib/co-rates/aggregate.ts';
+import { buildMonths, mergeMonths, mergeSources, monthRange, PRODUCTS, type ApiRow, type CoRatesFile } from '../lib/co-rates/aggregate.ts';
 
 const BASE = 'https://www.datos.gov.co/resource';
 const RECENT = 'qzsc-9esp'; // Tasas de interés activas por tipo de crédito – últimos dos meses
@@ -53,9 +53,28 @@ async function main() {
 
     console.log(`Último corte: ${lastCutoff}. Reciente desde ${recentStart}; histórico desde ${from}.`);
     const recent = await get<ApiRow[]>(RECENT, grouped(recentStart, '2100-01-01'));
-    const history = from < recentStart ? await get<ApiRow[]>(HISTORY, grouped(from, recentStart)) : [];
 
-    const months = buildMonths(mergeSources([recent, history]), lastCutoff, KEEP_MONTHS);
+    // Los meses del histórico ya cerrados no cambian: se reutilizan los guardados y solo se consultan los que faltan.
+    // El dataset histórico es lento; si falla, se sigue con lo guardado.
+    const prev = existsSync(OUT) ? (JSON.parse(readFileSync(OUT, 'utf8')) as CoRatesFile) : undefined;
+    const historyMonths = monthRange(from, recentStart);
+    const savedMonths = new Set((prev?.months ?? []).map((m) => m.month));
+    const missing = historyMonths.filter((m) => !savedMonths.has(m));
+    let history: ApiRow[] = [];
+    if (missing.length > 0) {
+        console.log(`Consultando histórico para ${missing.length} mes(es): ${missing.join(', ')}.`);
+        try {
+            history = await get<ApiRow[]>(HISTORY, grouped(`${missing[0]}-01`, recentStart), 2);
+        } catch (err) {
+            if (!prev) throw err;
+            console.warn(`El histórico no respondió (${err}). Se mantienen los meses guardados.`);
+        }
+    } else {
+        console.log('Histórico completo en el archivo guardado; no se consulta.');
+    }
+
+    const fresh = buildMonths(mergeSources([recent, history]), lastCutoff, KEEP_MONTHS);
+    const months = mergeMonths(fresh, prev?.months ?? [], historyMonths, KEEP_MONTHS);
     if (months.length === 0) throw new Error('La consulta no devolvió meses completos; no se actualiza el archivo.');
 
     const file: CoRatesFile = {
@@ -70,8 +89,7 @@ async function main() {
     };
 
     // Solo reescribe si cambian los datos (no por la fecha de generación).
-    if (existsSync(OUT)) {
-        const prev = JSON.parse(readFileSync(OUT, 'utf8')) as CoRatesFile;
+    if (prev) {
         if (JSON.stringify(prev.months) === JSON.stringify(file.months) && prev.lastCutoff === file.lastCutoff) {
             console.log('Sin cambios en los datos.');
             return;
