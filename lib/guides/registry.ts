@@ -1,11 +1,12 @@
 import { MARKETS, type MarketId } from '@/lib/markets';
 import { AUTHOR, CO_GUIDES, type GuideMeta } from './co';
 import { PT_GUIDES } from './pt';
+import { ES_GUIDES } from './es';
 
 /** Guías publicadas por mercado. Un mercado sin entrada no tiene guías. */
-export const GUIDES: Partial<Record<MarketId, GuideMeta[]>> = { co: CO_GUIDES, pt: PT_GUIDES };
+export const GUIDES: Partial<Record<MarketId, GuideMeta[]>> = { co: CO_GUIDES, pt: PT_GUIDES, es: ES_GUIDES };
 
-export type GuideMarket = 'co' | 'pt';
+export type GuideMarket = 'co' | 'pt' | 'es';
 
 export const guidesFor = (market: string): GuideMeta[] => GUIDES[market as MarketId] ?? [];
 
@@ -38,6 +39,19 @@ export const GUIDE_UI: Record<
         otherGuides: 'Otras guías',
         warning:
             'Esta guía es informativa y no es asesoría financiera ni legal. Las normas y las condiciones de cada entidad pueden cambiar: confirma con tu banco las condiciones vigentes de tu crédito antes de decidir.',
+        authorBio: AUTHOR.bio,
+    },
+    es: {
+        crumbsLabel: 'Ruta',
+        simulator: 'Simulador',
+        guides: 'Guías',
+        by: 'Por',
+        updated: 'Actualizado el',
+        faq: 'Preguntas frecuentes',
+        sources: 'Fuentes',
+        otherGuides: 'Otras guías',
+        warning:
+            'Esta guía es informativa y no es asesoramiento financiero ni fiscal. Las condiciones dependen de tu escritura y de tu banco: confírmalas antes de decidir.',
         authorBio: AUTHOR.bio,
     },
     pt: {

@@ -1,0 +1,85 @@
+.calc {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px;
+    margin: 8px 0 24px;
+    display: grid;
+    gap: 16px;
+}
+
+.fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+    gap: 12px;
+}
+
+.field {
+    display: grid;
+    gap: 6px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.input {
+    font: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    padding: 10px 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    width: 100%;
+    min-width: 0;
+    background: var(--paper);
+}
+
+.input:focus-visible {
+    outline: 2px solid var(--cobalt);
+    outline-offset: 1px;
+}
+
+.results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 12px;
+}
+
+.card {
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 16px;
+}
+
+.card h3 {
+    margin: 0 0 6px;
+    font-size: 0.95rem;
+}
+
+.card p {
+    margin: 0;
+}
+
+.best {
+    border-color: var(--cobalt);
+    background: #eef1ff;
+}
+
+.big {
+    font-family: var(--font-display, inherit);
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.15;
+}
+
+.small {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 8px !important;
+}
+
+.note {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--muted);
+}

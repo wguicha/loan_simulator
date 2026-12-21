@@ -28,3 +28,4 @@ export function guideMetadata(market: string, slug: string): Metadata {
 
 export const coOnlyParams = () => [{ market: 'co' }];
 export const ptOnlyParams = () => [{ market: 'pt' }];
+export const esOnlyParams = () => [{ market: 'es' }];
