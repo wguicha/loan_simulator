@@ -19,6 +19,13 @@ export interface GuideMeta {
 
 export const CO_GUIDES: GuideMeta[] = [
     {
+        slug: 'que-es-abono-a-capital',
+        title: '¿Qué es el abono a capital? Cómo funciona y cuánto te ahorras',
+        description:
+            'Qué es un abono a capital en un crédito, en qué se diferencia de pagar la cuota, qué dice la ley en Colombia y una calculadora para ver cuánto te ahorras.',
+        updated: '2026-12-21',
+    },
+    {
         slug: 'abonar-prima-credito-hipotecario',
         title: '¿Cuánto ahorras si abonas la prima a tu crédito hipotecario?',
         description:
