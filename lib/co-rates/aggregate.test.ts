@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildMonths, mergeSources, MIN_LOANS, PRODUCTS, type ApiRow } from './aggregate';
+import { buildMonths, mergeMonths, mergeSources, monthRange, MIN_LOANS, PRODUCTS, type ApiRow, type MonthData } from './aggregate';
 
 const row = (mes: string, entity: string, product: string, rate: number, amount: number, n: number): ApiRow => ({
     mes: `${mes}-01T00:00:00.000`,
@@ -66,5 +66,33 @@ describe('mergeSources', () => {
         const merged = mergeSources([recent, history]);
         expect(merged).toHaveLength(2);
         expect(merged.find((r) => r.mes.startsWith('2026-08'))!.tm).toBe('10');
+    });
+});
+
+describe('monthRange', () => {
+    it('lista los meses entre dos fechas, cruzando el año', () => {
+        expect(monthRange('2025-11-01', '2026-02-01')).toEqual(['2025-11', '2025-12', '2026-01']);
+        expect(monthRange('2026-10-01', '2026-10-01')).toEqual([]);
+    });
+});
+
+describe('mergeMonths', () => {
+    const m = (month: string, rate: number): MonthData => ({ month, vis: { weightedRate: rate, amount: 1, loans: 1, entities: [] } });
+
+    it('reutiliza meses guardados del histórico y da prioridad a los nuevos', () => {
+        const saved = [m('2025-10', 1), m('2025-11', 2), m('2025-12', 3), m('2026-01', 4)];
+        const fresh = [m('2026-01', 40), m('2026-02', 5)];
+        const out = mergeMonths(fresh, saved, ['2025-11', '2025-12'], 13);
+        expect(out.map((x) => [x.month, x.vis!.weightedRate])).toEqual([
+            ['2025-11', 2],
+            ['2025-12', 3],
+            ['2026-01', 40],
+            ['2026-02', 5],
+        ]);
+    });
+
+    it('conserva solo los últimos N meses', () => {
+        const saved = [m('2025-11', 2), m('2025-12', 3)];
+        expect(mergeMonths([m('2026-01', 4)], saved, ['2025-11', '2025-12'], 2).map((x) => x.month)).toEqual(['2025-12', '2026-01']);
     });
 });
